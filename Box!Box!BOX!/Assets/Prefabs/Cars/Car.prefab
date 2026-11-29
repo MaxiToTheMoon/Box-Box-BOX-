@@ -14,7 +14,8 @@ GameObject:
   - component: {fileID: 5747063712318651361}
   - component: {fileID: 7115649732238736133}
   - component: {fileID: 9216869580839026992}
-  m_Layer: 0
+  - component: {fileID: 2759038638436506289}
+  m_Layer: 6
   m_Name: Car
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -78,6 +79,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rb: {fileID: 5253945353777940265}
   gameModel: {fileID: 2582349339589619892}
+  explodeHandler: {fileID: 0}
   accelerationMultiplier: 3
   decelerationMultiplier: 15
   steerMultiplier: 5
@@ -91,6 +93,7 @@ MonoBehaviour:
   - 40
   - 50
   idleStartBoost: 10
+  respawnDelay: 5
 --- !u!114 &5747063712318651361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -137,8 +140,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0423dcb41c150c24da924df83632aecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  originalObject: {fileID: 2926646680973765134}
   model: {fileID: 2926646680973765134}
+--- !u!114 &2759038638436506289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 359720868562907760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a691ac049761637438e91fb947c62b6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  carHandler: {fileID: 2091773984922477516}
+  otherCarsLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  boxCollider: {fileID: 7115649732238736133}
 --- !u!1 &588920217932069049
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,7 +171,7 @@ GameObject:
   - component: {fileID: 2191664982362849029}
   - component: {fileID: 1549122469480733304}
   - component: {fileID: 1678122015944258051}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: car_hatchback_top.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -285,7 +304,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4288999178709139981}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -321,7 +340,7 @@ GameObject:
   - component: {fileID: 3926129420205513867}
   - component: {fileID: 4739405241052533016}
   - component: {fileID: 7063673966804199265}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: car_hatchback_bottom.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -458,7 +477,7 @@ GameObject:
   - component: {fileID: 4785323588956736168}
   - component: {fileID: 8905363537968317094}
   - component: {fileID: 3687907698107912540}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: car_hatchback_cofano_2.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -595,7 +614,7 @@ GameObject:
   - component: {fileID: 7976773942068370102}
   - component: {fileID: 7922507392489491427}
   - component: {fileID: 5669901939946468538}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: car_hatchback_cofano.001
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -767,9 +786,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -4538933145418116123, guid: 04e30b81efffd374cba54bd7c2acb3f9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -3209313588395687372, guid: 04e30b81efffd374cba54bd7c2acb3f9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -1957370107586052126, guid: 04e30b81efffd374cba54bd7c2acb3f9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -118867871592040922, guid: 04e30b81efffd374cba54bd7c2acb3f9, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 04e30b81efffd374cba54bd7c2acb3f9, type: 3}
       propertyPath: m_Name
       value: car_hatchback
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 04e30b81efffd374cba54bd7c2acb3f9, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 04e30b81efffd374cba54bd7c2acb3f9, type: 3}
       propertyPath: m_IsActive
