@@ -2,19 +2,45 @@ using UnityEngine;
 
 public class MenuManager : MonoBehaviour
 {
-    public void PlayGame()
-    {
-        if (SceneFader.Instance.IsTransitioning) return;
+    [SerializeField] private GameObject mainButtons;
+    [SerializeField] private GameObject difficultyPanel;
 
-        Time.timeScale = 1f;
-        if (RaceManager.Instance != null)
-            RaceManager.Instance.ResetRace();
+public void PlayGame()
+{
+    if (SceneFader.Instance.IsTransitioning) return;
 
-        SceneFader.Instance.LoadScene("PitScene");
-    }
+    mainButtons.SetActive(false);
+    difficultyPanel.SetActive(true);
+}
+
+public void BackToMain()
+{
+    difficultyPanel.SetActive(false);
+    mainButtons.SetActive(true);
+}
+
+public void PlayEasy()   => StartRace(RaceManager.Difficulty.Easy);
+public void PlayMedium() => StartRace(RaceManager.Difficulty.Medium);
+public void PlayHard()   => StartRace(RaceManager.Difficulty.Hard);
+
+private void StartRace(RaceManager.Difficulty difficulty)
+{
+    if (SceneFader.Instance.IsTransitioning) return;
+
+    RaceManager.SelectedDifficulty = difficulty;
+    Time.timeScale = 1f;
+
+    if (RaceManager.Instance != null)
+        RaceManager.Instance.ResetRace();
+
+    SceneFader.Instance.LoadScene("PitScene");
+}
     public void QuitGame()
     {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
-        Debug.Log("Quit");
+#endif
     }
 }

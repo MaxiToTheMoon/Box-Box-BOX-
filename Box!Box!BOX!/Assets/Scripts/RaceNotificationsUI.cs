@@ -16,6 +16,9 @@ public class RaceNotificationsUI : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button retryButton;
     [SerializeField] private UnityEngine.UI.Button menuButton;
 
+    [SerializeField] private Texture2D trophyTexture;
+    private UnityEngine.UI.RawImage trophyImage;
+
     private RaceManager race;
     private SceneFader fader;
     private string pendingMessage;
@@ -129,6 +132,7 @@ public class RaceNotificationsUI : MonoBehaviour
             : race.Position <= 3 ? "PODIUM FINISH!" : "RACE FINISHED";
         finalPositionText.text = $"You finished P{race.Position} out of {race.Competitors}";
         finalPositionText.text += $"\n<size=75%>Final component penalty: +{race.LastPenaltySeconds:0.##} s</size>";
+        SetTrophyVisible(race.Position == 1);
 
         resultsPanel.alpha = 0f;
         resultsPanel.interactable = true;
@@ -181,6 +185,7 @@ public class RaceNotificationsUI : MonoBehaviour
         StopAllCoroutines();
         pendingMessage = null;
         pendingResult = false;
+        SetTrophyVisible(false);
         positionBanner.alpha = 0f;
         positionBanner.interactable = false;
         positionBanner.blocksRaycasts = false;
@@ -188,6 +193,32 @@ public class RaceNotificationsUI : MonoBehaviour
         resultsPanel.interactable = false;
         resultsPanel.blocksRaycasts = false;
         ResumeTime();
+    }
+
+    private void SetTrophyVisible(bool visible)
+    {
+        if (visible && trophyImage == null && trophyTexture != null)
+            CreateTrophyPreview();
+
+        if (trophyImage != null)
+            trophyImage.gameObject.SetActive(visible);
+    }
+
+    private void CreateTrophyPreview()
+    {
+        var imageObject = new GameObject("TrophyImage", typeof(RectTransform),
+            typeof(UnityEngine.UI.RawImage));
+        trophyImage = imageObject.GetComponent<UnityEngine.UI.RawImage>();
+        trophyImage.rectTransform.SetParent(finalPositionText.rectTransform, false);
+        trophyImage.rectTransform.sizeDelta = new Vector2(196f, 196f * trophyTexture.height / trophyTexture.width);
+        finalPositionText.ForceMeshUpdate();
+        var textInfo = finalPositionText.textInfo;
+        float baseline = textInfo.lineInfo[textInfo.lineCount - 1].baseline;
+        // The preview has six transparent pixels below the base.
+        trophyImage.rectTransform.pivot = new Vector2(0.5f, 6f / trophyTexture.height);
+        trophyImage.rectTransform.anchoredPosition = new Vector2(-258f, baseline);
+        trophyImage.texture = trophyTexture;
+        trophyImage.raycastTarget = false;
     }
 
     private void ResumeTime()

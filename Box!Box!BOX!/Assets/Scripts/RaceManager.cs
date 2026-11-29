@@ -37,6 +37,30 @@ public class CarPartCondition
 
 public class RaceManager : MonoBehaviour
 {
+    public enum Difficulty { Easy, Medium, Hard }
+
+    public static Difficulty SelectedDifficulty { get; set; } = Difficulty.Medium;
+
+    private void ApplyDifficulty()
+    {
+        switch (SelectedDifficulty)
+        {
+            case Difficulty.Easy:
+                playerPosition = 10;
+                targetTime = 70f;
+                break;
+
+            case Difficulty.Hard:
+                playerPosition = 16;
+                targetTime = 55f;
+                break;
+
+            default:
+                playerPosition = 16;
+                targetTime = 60f;
+                break;
+        }
+    }
     public static RaceManager Instance { get; private set; }
 
     public event System.Action<int, int> OnPositionChanged;
@@ -150,6 +174,8 @@ public class RaceManager : MonoBehaviour
 
     public void ResetRace()
     {
+        ApplyDifficulty();
+        
         totalLaps = Mathf.Max(1, totalLaps);
         competitors = Mathf.Max(1, competitors);
         targetTime = Mathf.Max(1f, targetTime);
