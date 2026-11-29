@@ -207,7 +207,7 @@ public class CarHandler : MonoBehaviour
 			if(!isPlayer){
 				if(collision.transform.root.CompareTag("Untagged"))
 					return;
-				if(collision.transform.root.CompareTag("Car"))
+				if(collision.transform.root.CompareTag("TrafficCar"))
 					return;
 			}
 
