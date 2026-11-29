@@ -79,8 +79,7 @@ public class ExplodeHandler : MonoBehaviour
             float strength = (apply ? 2.5f : 0.1f) * Random.Range(0.2f, 0.7f);
             rb.AddForce(dir * strength * 0.1f, ForceMode.VelocityChange);
 
-            
-
+            rb.gameObject.tag = "CarPart";
         }
     }
 

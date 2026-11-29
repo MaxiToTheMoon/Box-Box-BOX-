@@ -6,6 +6,15 @@ public class InputHandler : MonoBehaviour
 {
     [SerializeField] CarHandler carHandler;
 
+    private void Awake()
+    {
+        if(!CompareTag("Player"))
+        {
+        Destroy(this);
+        return;
+        }
+    }
+
     void Update()
     {
         if (Time.timeScale == 0f || SceneFader.Instance.IsTransitioning ||
