@@ -4,6 +4,15 @@ public class MenuManager : MonoBehaviour
 {
     [SerializeField] private GameObject mainButtons;
     [SerializeField] private GameObject difficultyPanel;
+    [SerializeField] private GameObject creditsPanel;
+
+    public void ShowCredits()
+    {
+        mainButtons.SetActive(false);
+        creditsPanel.SetActive(true);
+    }
+
+    public void OpenCreditLink(string url) => Application.OpenURL(url);
 
 public void PlayGame()
 {
@@ -15,6 +24,7 @@ public void PlayGame()
 
 public void BackToMain()
 {
+    creditsPanel.SetActive(false);
     difficultyPanel.SetActive(false);
     mainButtons.SetActive(true);
 }
