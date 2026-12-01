@@ -1176,11 +1176,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   notificationsPrefab: {fileID: 3829232084686113881, guid: 544c979809311c746b26ea9019364981, type: 3}
-  totalLaps: 1
-  competitors: 1
-  playerPosition: 1
-  targetTime: 60
-  secondsPerPosition: 10
+  totalLaps: 4
+  easy:
+    participants: 20
+    startingPosition: 10
+    targetSeconds: 70
+    trafficSpawnInterval: 2.5
+  medium:
+    participants: 32
+    startingPosition: 16
+    targetSeconds: 60
+    trafficSpawnInterval: 1.5
+  hard:
+    participants: 36
+    startingPosition: 17
+    targetSeconds: 55
+    trafficSpawnInterval: 0.75
+  secondsPerPosition: 5
   length: 1000
   carParts:
   - partName: Tyres

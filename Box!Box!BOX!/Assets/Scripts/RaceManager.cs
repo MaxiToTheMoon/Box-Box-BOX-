@@ -41,26 +41,23 @@ public class RaceManager : MonoBehaviour
 
     public static Difficulty SelectedDifficulty { get; set; } = Difficulty.Medium;
 
-    private void ApplyDifficulty()
+    [System.Serializable]
+    private struct DifficultySettings
     {
-        switch (SelectedDifficulty)
+        [Min(1)] public int participants;
+        [Min(1)] public int startingPosition;
+        [Min(1f)] public float targetSeconds;
+        [Min(0.25f)] public float trafficSpawnInterval;
+
+        public DifficultySettings(int participants, int startingPosition, float targetSeconds, float trafficSpawnInterval)
         {
-            case Difficulty.Easy:
-                playerPosition = 10;
-                targetTime = 70f;
-                break;
-
-            case Difficulty.Hard:
-                playerPosition = 16;
-                targetTime = 55f;
-                break;
-
-            default:
-                playerPosition = 16;
-                targetTime = 60f;
-                break;
+            this.participants = participants;
+            this.startingPosition = startingPosition;
+            this.targetSeconds = targetSeconds;
+            this.trafficSpawnInterval = trafficSpawnInterval;
         }
     }
+
     public static RaceManager Instance { get; private set; }
 
     public event System.Action<int, int> OnPositionChanged;
@@ -73,12 +70,16 @@ public class RaceManager : MonoBehaviour
 
     [Header("Race Settings")]
     [SerializeField] private int totalLaps = 4;
-    [Tooltip("Total number of participants, including the player.")]
-    [SerializeField] private int competitors = 32;
-    [SerializeField] private int playerPosition = 16;
+    [Header("Difficulty Settings")]
+    [SerializeField] private DifficultySettings easy = new(20, 10, 70f, 2.5f);
+    [SerializeField] private DifficultySettings medium = new(32, 16, 60f, 1.5f);
+    [SerializeField] private DifficultySettings hard = new(36, 17, 55f, 0.75f);
+
+    private int competitors;
+    private float targetTime;
+    public float TrafficSpawnInterval { get; private set; }
 
     [Header("Drive Timing Settings")]
-    [SerializeField] private float targetTime = 60f; 
     [SerializeField] private float secondsPerPosition = 10f;
 
     [Header("Route Settings")]
@@ -174,15 +175,21 @@ public class RaceManager : MonoBehaviour
 
     public void ResetRace()
     {
-        ApplyDifficulty();
+        DifficultySettings settings = SelectedDifficulty switch
+        {
+            Difficulty.Easy => easy,
+            Difficulty.Hard => hard,
+            _ => medium
+        };
         
         totalLaps = Mathf.Max(1, totalLaps);
-        competitors = Mathf.Max(1, competitors);
-        targetTime = Mathf.Max(1f, targetTime);
+        competitors = Mathf.Max(1, settings.participants);
+        targetTime = Mathf.Max(1f, settings.targetSeconds);
+        TrafficSpawnInterval = Mathf.Max(0.25f, settings.trafficSpawnInterval);
         secondsPerPosition = Mathf.Max(1f, secondsPerPosition);
 
         CompletedLaps = 0;
-        Position = Mathf.Clamp(playerPosition, 1, competitors);
+        Position = Mathf.Clamp(settings.startingPosition, 1, competitors);
 
         DriveTime = 0f;
         runStartTime = 0f;
