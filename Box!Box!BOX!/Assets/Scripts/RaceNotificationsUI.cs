@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class RaceNotificationsUI : MonoBehaviour
 {
@@ -23,8 +24,10 @@ public class RaceNotificationsUI : MonoBehaviour
     private SceneFader fader;
     private string pendingMessage;
     private Color pendingColor;
+    private float pendingDuration;
     private bool pendingResult;
     private bool pausedByResults;
+    private bool tutorialShown;
     private float previousTimeScale;
 
     public void Initialize(RaceManager raceManager)
@@ -47,13 +50,25 @@ public class RaceNotificationsUI : MonoBehaviour
         race.OnPositionChanged += QueuePositionMessage;
         race.RaceFinished += HandleRaceFinished;
         race.RaceReset += ClearNotifications;
+        SceneManager.sceneLoaded += HandleSceneLoaded;
         fader.TransitionCompleted += ShowPendingNotification;
         retryButton.onClick.AddListener(Retry);
         menuButton.onClick.AddListener(ReturnToMenu);
     }
 
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "DrivingScene" || tutorialShown) return;
+
+        tutorialShown = true;
+        pendingMessage = "DRIVING CONTROLS\nA / D - STEER\nLEFT CLICK - SHIFT UP\nHOLD RIGHT CLICK - BRAKE";
+        pendingColor = Color.white;
+        pendingDuration = 5f;
+    }
+
     private void QueuePositionMessage(int previous, int current)
     {
+        pendingDuration = bannerDuration;
         int difference = previous - current;
         int count = Mathf.Abs(difference);
 
@@ -105,12 +120,13 @@ public class RaceNotificationsUI : MonoBehaviour
         if (string.IsNullOrEmpty(pendingMessage)) return;
 
         string message = pendingMessage;
+        float duration = pendingDuration;
         pendingMessage = null;
         StopAllCoroutines();
-        StartCoroutine(ShowBanner(message, pendingColor));
+        StartCoroutine(ShowBanner(message, pendingColor, duration));
     }
 
-    private IEnumerator ShowBanner(string message, Color color)
+    private IEnumerator ShowBanner(string message, Color color, float duration)
     {
         positionText.text = message;
         positionText.enableAutoSizing = true;
@@ -120,7 +136,7 @@ public class RaceNotificationsUI : MonoBehaviour
         positionBanner.alpha = 0f;
 
         yield return Fade(positionBanner, 1f, 0.2f);
-        yield return new WaitForSecondsRealtime(bannerDuration);
+        yield return new WaitForSecondsRealtime(duration);
         yield return Fade(positionBanner, 0f, 0.2f);
     }
 
@@ -183,6 +199,7 @@ public class RaceNotificationsUI : MonoBehaviour
     private void ClearNotifications()
     {
         StopAllCoroutines();
+        tutorialShown = false;
         pendingMessage = null;
         pendingResult = false;
         SetTrophyVisible(false);
@@ -239,6 +256,7 @@ public class RaceNotificationsUI : MonoBehaviour
 
         if (fader != null)
             fader.TransitionCompleted -= ShowPendingNotification;
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
         if (retryButton != null)
             retryButton.onClick.RemoveListener(Retry);
         if (menuButton != null)
