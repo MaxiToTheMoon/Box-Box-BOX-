@@ -175,6 +175,11 @@ public class RaceManager : MonoBehaviour
 
     public void ResetRace()
     {
+        if (InventoryTransfer.Instance != null)
+        {
+            InventoryTransfer.Instance.ClearInventory();
+        }
+
         DifficultySettings settings = SelectedDifficulty switch
         {
             Difficulty.Easy => easy,

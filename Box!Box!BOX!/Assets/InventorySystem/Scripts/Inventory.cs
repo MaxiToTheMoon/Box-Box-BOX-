@@ -17,10 +17,16 @@ public class Inventory : MonoBehaviour
     public int Capacity => capacity;
     public IReadOnlyList<InventorySlot> Slots => slots;
 
-    private void Start()
+    private bool itemsLoaded = false;
+
+    private void Awake()
     {
         InitializeInventory();
-        SetInitialItems(initialItems);
+
+        if (!itemsLoaded)
+        {
+            SetInitialItems(initialItems);
+        }
     }
 
     public void InitializeInventory()
@@ -116,5 +122,39 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
+    public Item[] GetItems()
+    {
+        Item[] savedItems = new Item[slots.Count];
+
+        for (int i = 0; i < slots.Count; i++)
+        {
+            savedItems[i] = slots[i].item;
+        }
+
+        return savedItems;
+    }
+
+    public void LoadItems(Item[] savedItems)
+    {
+        if (savedItems == null)
+            return;
+
+        foreach (InventorySlot slot in slots)
+        {
+            slot.Clear();
+        }
+
+        for (int i = 0; i < slots.Count && i < savedItems.Length; i++)
+        {
+            if (savedItems[i] != null)
+            {
+                slots[i].SetItem(savedItems[i]);
+            }
+        }
+
+        itemsLoaded = true;
+
+        Debug.Log("Inventory successfully loaded!");
+    }
 
 }
