@@ -2814,10 +2814,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Low Poly Kart Racing Track
 
-    Vitaliko (Sketchfab)
-
-    Materials adapted
-    for Unity'
+    Vitaliko (Sketchfab)'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2c3986277d7510944bb19af685937414, type: 2}
   m_sharedMaterial: {fileID: -6913689506530228282, guid: 2c3986277d7510944bb19af685937414, type: 2}
