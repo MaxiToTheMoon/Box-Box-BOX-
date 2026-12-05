@@ -20,7 +20,7 @@ The player manages spare-part supply for the racing team. The objective is to ke
 
 Each cycle consists of three phases:
 
-1. **Manage parts and repair at the pits.** Review the current condition of the car's components and their predicted deterioration. Deposit spare parts from the vehicle's trunk into the separate pit inventory, and replace car components using parts available in either the trunk or the pit inventory. Check the remaining stock and plan what to collect next. Press **VAI!** when ready to begin the supply run.
+1. **Manage parts and repair at the pits.** Review the current condition of the car's components, their predicted deterioration, and the time penalty expected for the next run. The planned repair interaction lets the player deposit spare parts from the vehicle's trunk into the separate pit inventory and replace components using either inventory. Check the remaining stock and plan what to collect next. Press **GO!** when ready to begin the supply run.
 
    ![Prototype screenshot of the pits (from Riccardo Pilotto)](../images/prototypes/box_screen.jpeg)
 
@@ -32,7 +32,9 @@ Each cycle consists of three phases:
 
    ![Prototype screenshot of the parts shop (from Riccardo Pilotto)](../images/prototypes/shop_screen.jpeg)
 
-The loop repeats until the race ends. **VAI!** starts the drive to the shop, while **BOX!** takes the player from the mechanic/shop phase back to the race. The lap and car-condition update occurs upon arrival at the shop.
+The loop repeats until the final pit stop. **GO!** starts the drive to the shop, while **BOX!** returns the player from the shop to the pits. The lap and car-condition update occurs when the supply run is completed. On the final lap, **GO!** becomes **FINISH THE RACE!**: the player can review the remaining component penalty and finish the race without another supply run.
+
+Scene changes use a fade transition. After a supply run, a popup reports positions gained, lost, or unchanged, together with the component penalty applied to that run.
 
 ### Strategic decisions
 
@@ -46,7 +48,24 @@ The player must also balance the parts needed immediately against supplies to ke
 - **Pit inventory:** Stores spare parts deposited at the box and keeps them available for future repairs, separately from the trunk.
 - **Repairs at the pits:** The player can replace car components using spare parts from either inventory. Loading a part at the shop does not install it on the race car; replacement takes place at the pits.
 
-The component types, deterioration rates, consequences of failure, exact trunk capacity, and any capacity limit for the pit inventory will be defined during prototyping.
+The current shop prototype supports dragging parts into inventory slots and hides the shelf item while it is being dragged. Component icons help distinguish the available items.
+
+The race manager restores a damaged component to 100% at the pits. In the `dev` prototype, the player can drag a spare part from the pit inventory onto a car component to replace it, consuming the item. The trunk-to-pit transfer flow still needs to be verified. Inventory capacities and the final balance of deterioration and penalties remain subject to playtesting.
+
+### Component condition and penalties
+
+The race car has twelve tracked components: tyres, front wing, rear wing, brakes, seat, steering wheel, pedals, gearbox, engine, suspension, helmet, and battery. Each component starts at 100% and loses a random amount of condition within its configured range after each completed supply run.
+
+Damaged components add a time penalty to the supply run. Each part has its own maximum penalty, with the applied fraction determined by its condition:
+
+| Component condition | Status colour | Fraction of maximum penalty |
+| --- | --- | --- |
+| 70-100% | Green | 0% |
+| 40-69% | Yellow | 25% |
+| 20-39% | Orange | 60% |
+| 0-19% | Red | 100% |
+
+The panel shows each component's condition, expected wear per lap, individual penalty, and the total penalty. The penalty for a supply run is taken from the component state at departure; wear applied after that run affects the next decision at the pits. These penalties represent the racing team's performance, separately from collisions involving the mechanic's supply vehicle.
 
 ### Controls
 
@@ -54,16 +73,30 @@ The component types, deterioration rates, consequences of failure, exact trunk c
 | --- | --- |
 | A | Steer left |
 | D | Steer right |
-| W | Shift up |
-| S | Shift down |
-| VAI! button | Confirm the plan and start the supply run |
-| BOX! button | Switch from the mechanic/shop phase back to the race |
+| Left mouse click | Shift up; the vehicle accelerates while in gear |
+| Hold right mouse button | Brake; gears shift down automatically as speed falls |
+| R | Reload the current scene in the driving prototype |
+| GO! button | Confirm the plan and start the supply run |
+| BOX! button | Return from the parts shop to the pits |
+| FINISH THE RACE! button | Apply the final component penalty and show the race result |
+
+The mouse-based driving controls replace the earlier W/S gear controls. Driving input is blocked during scene transitions and while the race-results screen is open.
 
 ### Race progression
 
-Race progression is structured around individual laps. Component deterioration is applied once per lap: reaching the parts shop triggers the transition to the next lap and the corresponding new state of the car. Each completed outward supply run therefore advances the race by one lap. Pressing **BOX!** then returns the player to the race phase with that updated state.
+Race progression is structured around individual laps. Completing an outward supply run advances the race by one lap and applies component deterioration before the shop phase. Pressing **BOX!** then returns the player to the pits with that updated state. The final lap ends at the pits without another drive to the shop.
 
 The race car's condition and the time spent obtaining spare parts determine the team's performance. Quick, well-planned runs help the team remain competitive, while slow runs and unresolved component failures threaten its position.
+
+The current prototype is configured for four laps and 32 competitors, with the player starting in 16th position. Each supply run covers 1,000 Unity units. Its driving time plus the departure component penalty is compared with a 60-second target, using 10 seconds per position and rounding the position change down. These are prototype values to balance through playtesting.
+
+At the final pit stop, the remaining component penalty can only worsen or preserve the current position. The results screen distinguishes **VICTORY!** for first place, **PODIUM FINISH!** for second or third, and **RACE FINISHED** for other positions. It shows the final position and penalty, pauses gameplay, and offers retry and return-to-menu actions.
+
+### Driving and collisions
+
+The road is assembled from reusable sections selected from a pool and moved ahead as the player progresses. Traffic and changes of location are assigned development tasks; the reviewed commits do not yet confirm a complete implementation of either feature.
+
+The supply vehicle has a collision and explosion prototype. After a collision, driving is temporarily disabled, the vehicle's parts react to the impact, and the car is rebuilt after a configured delay. Stronger impacts trigger the explosion behaviour. The player loses time recovering before continuing the supply run.
 
 
 ## Characters
@@ -88,6 +121,8 @@ The driving section uses a stylized 3D low-poly aesthetic, with **Crossy Road** 
 
 Component icons and inventory screens should have a simple visual language, keeping car condition, available parts, and race information easy to read.
 
+The current interface uses Barlow and Barlow Condensed fonts. The car-status panel has a dark background, white component names, grey supporting information, and coloured condition percentages. The final pit button uses a chequered flag pattern to distinguish finishing the race from starting another run.
+
 ## Media list
 
 This section lists the visual and audio assets needed for the game. These assets will be created by the team and imported into Unity. Visual assets will follow the established low-poly style.
@@ -100,7 +135,7 @@ This section lists the visual and audio assets needed for the game. These assets
 - Low-poly road obstacles and scenery.
 - Illustrations or icons for replaceable car components.
 - Interface elements for components, deterioration forecasts, the separate trunk and pit inventories, part deposits and replacements, lap count, race position and supply-run time.
-- **VAI!** and **BOX!** buttons, plus menu and race-results screens.
+- **GO!**, **BOX!**, and **FINISH THE RACE!** buttons, plus menu, position popups, and race-results screens.
 - Visual feedback for vehicle movement, collisions, component damage, and repairs, as required by the final presentation.
 
 ### Audio assets
@@ -111,11 +146,13 @@ This section lists the visual and audio assets needed for the game. These assets
 - Audio cues for component problems and completed repairs.
 - Background music and ambience for the planning and driving phases.
 
+Christophe Karati's November 23 commit adds an FMOD prototype with acceleration and deceleration events for five gears and ten emitters connected in the driving scene. The verified engine-audio prototype was integrated into both `dev` and `main` on December 5. The remaining car sounds still need to be checked.
+
 ## Technical specification
 
-- **Game engine:** Unity 6.0 (6000.0.85f1 in the current project), used to implement and assemble the complete game.
+- **Game engine:** Unity 6.0 (6000.0.85f2 in the reviewed `dev` project), used to implement and assemble the complete game.
 - **Programming language:** C# for gameplay logic and interactions.
-- **Input:** Keyboard controls for driving, with mouse clicks for planning and selecting parts.
+- **Input:** Keyboard steering, mouse controls for gear changes and braking, and mouse interaction for planning and selecting parts.
 - **Visual assets:** 3D models and 2D illustrations imported into Unity.
 - **Audio integration:** FMOD for audio playback and integration with Unity. Audio assets are exported as WAV files.
 
@@ -169,15 +206,115 @@ Splitted tasks as follows:
 - Christophe Karati: work on the fmod implementation, work on the remaining audio assets for the car.
 - Riccardo Pilotto: build a low poly 3D asset for the mechanic car and other components in the driving scene.
 
+### Meeting 3 - November 6
+
+Meeting with devs: Massimiliano Bettarello, Davide Crippa, Khalil Zribi.
+
+Decided the list of parts which will be part of the spare parts shop:
+- Tyres
+- Front wing
+- Rear wing
+- Brake calipers
+- Seat
+- Steering wheel
+- Pedals
+- Gearbox
+- Engine
+- Suspension
+- Helmet
+- Battery
+
+Took design decisions, the user will be able to change lanes smoothly, chunks are generated procedurally starting from prefabs and first protoype of the driving scene (made by Khalil Zribi).
+
+Inventory implemented in the shop scene (made by Davide Crippa).
+
+Main menu implemented and linking between different scenes (made by Massimiliano Bettarello).
+
+Built a mechanic's car model based on the iconic Fiat Panda (made by Riccardo Pilotto).
+
+### Week 4
+
+Splitted tasks as follows:
+- Massimiliano Bettarello: implement position, lap and race status manager.
+- Davide Crippa: continue the shop scene implementation.
+- Khalil Zribi: continue the driving scene implementation.
+- Christophe Karati: start to implement audio in the project through fmod.
+- Riccardo Pilotto: create the 2D illustrations for the box and the shop, secondairly work on car parts models for the inventory.
+
+### Meeting 4 - November 14
+
+Meeting with everyone, Riccardo Pilotto wasn't able to join in.
+
+Assigned tasks, Christophe Karati will start the FMOD implementation this week.
+Implemented positions, laps and race status manager. Improved the driving scene and controls for gear shifting.
+
+### Week 5
+
+Tasks split as follows:
+
+- Massimiliano Bettarello: implement fading between scenes, logic for distance and times.
+- Davide Crippa: continue the shop scene implementation.
+- Khalil Zribi: continue the driving scene implementation.
+- Christophe Karati: start to implement audio in the project through FMOD.
+- Riccardo Pilotto: create the 2D illustrations for the box and the shop, secondly work on car parts models for the inventory.
+
+### Meeting 5 - November 22
+
+Riccardo Pilotto wasn't able to join in.
+
+Assigned tasks, Christophe Karati will keep working on the FMOD implementation this week for shift changes.
+implement fading between scenes, logic for distance and times.
+Updated the inventory with the new shelf system in the inventory scene.
+Implemented traffic.
+Riccardo Pilotto worked on the 2d models and the shelf in the shop scene.
+
+### Week 6
+
+Tasks split as follows:
+
+- Massimiliano Bettarello: add the race results screen and position popups, and work on component wear, penalties and repairs.
+- Davide Crippa: make the car explode on collision and add the component icons to the shop.
+- Khalil Zribi: work on traffic and scenery changes in the driving section.
+- Christophe Karati: add engine sounds for acceleration and deceleration in FMOD.
+- Riccardo Pilotto: work on the 2D illustrations for the pits and the shop.
+
+### Meeting 6 - November 28
+
+Discussed the following gameplay and presentation changes:
+
+- Add drifting and Doppler effects, and revise how FMOD handles audio.
+- Adjust the traffic spawn rate based on difficulty.
+- Add W/S controls for gear changes and braking, plus a driving-controls tooltip.
+- Add car repairs and connect the shop inventory to the pit inventory.
+- Add guardrails, menu and pit backgrounds, and distance and time objectives to the driving scene.
+- Change the car's point of view.
+
+### Week 7
+
+- Massimiliano Bettarello: implemented scene transitions, supply-run distance and timing, race progression, component wear and penalties, position popups, final-pit behaviour, and race results. Connected pit-inventory parts to component repairs and updated the interface.
+- Davide Crippa: added the pit inventory and improved shop-shelf dragging and layout. Developed collision, explosion, and vehicle-reset behaviour, and added component icons to the shop.
+- Khalil Zribi: updated the driving scene and traffic behaviour, with driving-scene changes merged into `main`. Update the car's point of view, the street boundaries and traffic specifications, also changes to the UI of the driving scene.
+- Christophe Karati: created the FMOD engine-audio prototype for acceleration and deceleration; the verified audio was integrated into `dev` and `main`.
+
+
+
+
 ## Changelog
 
 | Date | Update |
 | --- | --- |
 | October 19, 2026 | Created the initial GDD. |
-| October 22, 2026 | Updated deadlines and task assignments. |
-| October 22, 2026 | Applied document style fixes. |
+| October 30, 2026 | Selected Unity 6.0, FMOD, and the inventory approach; approved the mechanic's car concept. |
+| November 6, 2026 | Established the first driving, shop-inventory, and main-menu prototypes. |
+| November 22, 2026 | Added traffic to the driving prototype and introduced the shop's shelf-based inventory. |
+| December 1, 2026 | Added collision recovery, difficulty-based traffic, driving-control prompts, and a main-menu backdrop. |
+| December 5, 2026 | Connected pit-inventory repairs in `dev` and integrated the verified FMOD engine audio into `dev` and `main`. |
 | October 25, 2026 | Expanded audio asset details and integration notes. |
 | October 25, 2026 | Added prototype screenshots and revised asset descriptions. |
 | October 31, 2026 | Added the Unity 6 project on `dev`. |
 | October 31, 2026 | Added the main menu, driving, pit, and shop scenes on `dev`. |
 | November 2, 2026 | Recorded the October 30 meeting, Unity 6.0 and FMOD decisions, revised visual assets, and November 6 tasks. |
+| November 9, 2026 | Added Week 4 task assignments. |
+| November 19, 2026 | Recorded the November 14 meeting and Week 5 tasks. |
+| November 28, 2026 | Added the November 22 assignments and a progress update based on the team commits through November 26. |
+| November 28, 2026 | Updated controls, component penalties, final-pit flow, race results, collisions, UI and audio status; distinguished implemented work from pending integration. |
