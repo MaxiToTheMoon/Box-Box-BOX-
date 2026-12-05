@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 271454557371342441}
   - component: {fileID: 8715193538727458590}
   m_Layer: 0
-  m_Name: ItemPrefab_Tyres
+  m_Name: ItemPrefab_Engine_Oil
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

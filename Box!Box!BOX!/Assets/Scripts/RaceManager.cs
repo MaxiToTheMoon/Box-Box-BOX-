@@ -91,10 +91,10 @@ public class RaceManager : MonoBehaviour
     [Header("Car Parts Settings")]
     [SerializeField] private CarPartCondition[] carParts =
     {
-        new("Tyres", 20, 40, 8f),
+        new("Engine Oil", 20, 40, 8f),
         new("Front Wing", 4, 16, 4f),
         new("Rear Wing", 3, 12, 3f),
-        new("Brakes", 12, 25),
+        new("Brake Calipers", 12, 25),
         new("Seat", 1, 4, 1f),
         new("Steering Wheel", 2, 6, 2f),
         new("Pedals", 3, 8, 2f),
@@ -223,8 +223,8 @@ public class RaceManager : MonoBehaviour
             (SceneFader.Instance != null && SceneFader.Instance.IsTransitioning)) return false;
 
         string normalized = partName.Replace('_', ' ').Trim();
-        if (string.Equals(normalized, "Brake Calipers", System.StringComparison.OrdinalIgnoreCase))
-            normalized = "Brakes";
+        if (string.Equals(normalized, "Brakes", System.StringComparison.OrdinalIgnoreCase))
+            normalized = "Brake Calipers";
         foreach (CarPartCondition part in carParts)
         {
             if (!string.Equals(part.partName, normalized, System.StringComparison.OrdinalIgnoreCase)) continue;

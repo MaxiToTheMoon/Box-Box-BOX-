@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f39b6e68a58d6de45aaa96c4dcbbc1e3, type: 3}
-  m_Name: Tyres
+  m_Name: Engine Oil
   m_EditorClassIdentifier: 
-  itemName: Tyres
+  itemName: Engine Oil
   icon: {fileID: 21300000, guid: 56f740bb9a597e444b653fd24ceba449, type: 3}
   description: 
   isStackable: 0

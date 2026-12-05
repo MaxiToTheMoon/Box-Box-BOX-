@@ -2620,7 +2620,7 @@ MonoBehaviour:
   secondsPerPosition: 5
   length: 1000
   carParts:
-  - partName: Tyres
+  - partName: Engine Oil
     condition: 100
     minWear: 30
     maxWear: 50
@@ -2635,7 +2635,7 @@ MonoBehaviour:
     minWear: 8
     maxWear: 23
     maxPenaltySeconds: 3
-  - partName: Brakes
+  - partName: Brake Calipers
     condition: 100
     minWear: 30
     maxWear: 55
