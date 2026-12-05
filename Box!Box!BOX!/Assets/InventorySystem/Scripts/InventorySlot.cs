@@ -17,6 +17,7 @@ public class InventorySlot : MonoBehaviour,
     public int SlotIndex { get; private set; }
 
     private InventoryDragController dragController;
+    public InventoryDragController DragController => dragController;
 
     public void Initialize(
         Inventory owner,
@@ -57,23 +58,26 @@ public class InventorySlot : MonoBehaviour,
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        if (item != null)
+        if (item != null && dragController != null)
             dragController.BeginDrag(this, eventData);
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        dragController.Drag(eventData);
+        dragController?.Drag(eventData);
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        dragController.EndDrag();
+        dragController?.EndDrag();
     }
 
     public void OnDrop(PointerEventData eventData)
     {
-        dragController.DropOn(this);
+        // Use the source controller even when moving between different canvases.
+        InventorySlot source = eventData.pointerDrag != null
+            ? eventData.pointerDrag.GetComponent<InventorySlot>() : null;
+        source?.DragController?.DropOn(this);
     }
 
     public void SetIconVisible(bool visible)

@@ -9,8 +9,12 @@ public class InventoryDragController : MonoBehaviour
 
     private InventorySlot sourceSlot;
 
+    public InventorySlot SourceSlot => sourceSlot;
+
     private void Awake()
     {
+        // A dragged image must never intercept the drop target below it.
+        dragIcon.raycastTarget = false;
         dragIcon.gameObject.SetActive(false);
     }
 
@@ -18,9 +22,11 @@ public class InventoryDragController : MonoBehaviour
         InventorySlot source,
         PointerEventData eventData)
     {
-        if (source == null || source.item == null)
+        if (source == null || source.item == null || dragIcon == null ||
+            eventData.button != PointerEventData.InputButton.Left)
             return;
 
+        EndDrag();
         sourceSlot = source;
 
         // Hide the original item icon.
@@ -33,7 +39,9 @@ public class InventoryDragController : MonoBehaviour
         dragIcon.enabled = true;
         dragIcon.gameObject.SetActive(true);
 
-        dragIcon.transform.position = eventData.position;
+        Canvas canvas = dragIcon.GetComponentInParent<Canvas>().rootCanvas;
+        dragIcon.transform.SetParent(canvas.transform, false);
+        MoveIcon(eventData);
         dragIcon.transform.SetAsLastSibling();
     }
 
@@ -42,7 +50,29 @@ public class InventoryDragController : MonoBehaviour
         if (sourceSlot == null)
             return;
 
-        dragIcon.transform.position = eventData.position;
+        MoveIcon(eventData);
+    }
+
+    private void MoveIcon(PointerEventData eventData)
+    {
+        RectTransform parent = dragIcon.rectTransform.parent as RectTransform;
+        Canvas canvas = dragIcon.GetComponentInParent<Canvas>();
+        Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(parent, eventData.position, camera, out Vector3 position))
+            dragIcon.rectTransform.position = position;
+    }
+
+    public bool TryRepairOnCar()
+    {
+        if (sourceSlot == null || sourceSlot.item == null || RaceManager.Instance == null)
+            return false;
+
+        if (!RaceManager.Instance.TryRepairPart(sourceSlot.item.itemName))
+            return false;
+
+        sourceSlot.Clear();
+        EndDrag();
+        return true;
     }
 
     public void DropOn(InventorySlot destination)
@@ -60,6 +90,7 @@ public class InventoryDragController : MonoBehaviour
         {
             sourceSlot.SetIconVisible(true);
         }
+        else EndDrag();
     }
 
     public void EndDrag()
@@ -72,8 +103,11 @@ public class InventoryDragController : MonoBehaviour
 
         sourceSlot = null;
 
+        if (dragIcon == null) return;
         dragIcon.sprite = null;
         dragIcon.color = Color.white;
         dragIcon.gameObject.SetActive(false);
     }
+
+    private void OnDisable() => EndDrag();
 }
