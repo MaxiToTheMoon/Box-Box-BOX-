@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Workspace" id="{39d39420-7809-468f-b252-4ffcb0811e4f}">
 		<property name="builtBanksOutputDirectory">
-			<value>../../../../../Documents/GitHub/Box-Box-BOX-/Box!Box!BOX!/Fmod for BOXboxbox</value>
+			<value>../</value>
 		</property>
 		<relationship name="masterEventFolder">
 			<destination>{7418bd93-66f7-41b0-84c7-450124e21aed}</destination>

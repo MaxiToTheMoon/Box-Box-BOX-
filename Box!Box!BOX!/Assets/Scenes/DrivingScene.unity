@@ -325,6 +325,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: aed69ae714deb794287623faf2a1be12, type: 3}
   m_PrefabInstance: {fileID: 483996983}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &229670893 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 359720868562907760, guid: dcfa53771dfaa0d4e8c867e1a7ff712c, type: 3}
+  m_PrefabInstance: {fileID: 5519227095484332749}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,11 +340,11 @@ GameObject:
   m_Component:
   - component: {fileID: 330585546}
   - component: {fileID: 330585545}
-  - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   - component: {fileID: 330585548}
   - component: {fileID: 330585549}
   - component: {fileID: 330585550}
+  - component: {fileID: 330585551}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -347,14 +352,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &330585544
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
 --- !u!20 &330585545
 Camera:
   m_ObjectHideFlags: 0
@@ -536,6 +533,20 @@ MonoBehaviour:
   otherCarsLayerMask:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &330585551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1989,12 +2000,200 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9216869580839026992, guid: dcfa53771dfaa0d4e8c867e1a7ff712c, type: 3}
   m_PrefabInstance: {fileID: 5519227095484332749}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 229670893}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0423dcb41c150c24da924df83632aecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1591506758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229670893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71dfb6d7597ab6f43bb20345c51773db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  accelerationEvents:
+  - Guid:
+      Data1: -179886925
+      Data2: 1310250164
+      Data3: -1635612002
+      Data4: -1984316724
+    Path: event:/acc1
+  - Guid:
+      Data1: 1043334747
+      Data2: 1293881408
+      Data3: 1438082969
+      Data4: -2050742272
+    Path: event:/acc2
+  - Guid:
+      Data1: 318995156
+      Data2: 1221948280
+      Data3: -1406285159
+      Data4: 1535817446
+    Path: event:/acc3
+  - Guid:
+      Data1: -1037690502
+      Data2: 1324396669
+      Data3: 992666261
+      Data4: 1750333223
+    Path: event:/acc4
+  - Guid:
+      Data1: -2003385202
+      Data2: 1171346366
+      Data3: 1978674332
+      Data4: 2055063681
+    Path: event:/acc5
+  steadyEvents:
+  - Guid:
+      Data1: 1416141252
+      Data2: 1181125371
+      Data3: -1329997677
+      Data4: -346215265
+    Path: event:/steady at 1
+  - Guid:
+      Data1: 369985048
+      Data2: 1149733422
+      Data3: 594506128
+      Data4: 717922220
+    Path: event:/steady at 2
+  - Guid:
+      Data1: 1194705540
+      Data2: 1262490219
+      Data3: -1318050156
+      Data4: 588656375
+    Path: event:/steady at 3
+  - Guid:
+      Data1: 2103314291
+      Data2: 1322892425
+      Data3: -547348804
+      Data4: 1923003786
+    Path: event:/steady at 4
+  - Guid:
+      Data1: -725795038
+      Data2: 1132978465
+      Data3: -121106757
+      Data4: -455625497
+    Path: event:/steady at 5
+  decelerationEvents:
+  - Guid:
+      Data1: 1997746526
+      Data2: 1262663647
+      Data3: 69422486
+      Data4: -1846150691
+    Path: event:/dec 1 to 0
+  - Guid:
+      Data1: -964638214
+      Data2: 1283706623
+      Data3: 81490363
+      Data4: -162876759
+    Path: event:/dec 2 to 1
+  - Guid:
+      Data1: 1234275405
+      Data2: 1080998327
+      Data3: -1023728478
+      Data4: 629664218
+    Path: event:/dec 3 to 2
+  - Guid:
+      Data1: -1507158147
+      Data2: 1264188226
+      Data3: 127973791
+      Data4: 1570663131
+    Path: event:/dec 4 to 3
+  - Guid:
+      Data1: 819289893
+      Data2: 1245874821
+      Data3: 2048322720
+      Data4: -489762873
+    Path: event:/dec 5 to 4
+  upshiftEvents:
+  - Guid:
+      Data1: 1243320700
+      Data2: 1329990320
+      Data3: 2110542212
+      Data4: -438209887
+    Path: event:/upshift 1 to 2
+  - Guid:
+      Data1: -970421597
+      Data2: 1333651690
+      Data3: -1780862066
+      Data4: 714664011
+    Path: event:/up 2 to 3
+  - Guid:
+      Data1: 1627865448
+      Data2: 1214917811
+      Data3: 1248396728
+      Data4: -457151934
+    Path: event:/up 3 to 4
+  - Guid:
+      Data1: 577826979
+      Data2: 1286842781
+      Data3: 1515888267
+      Data4: 1111148686
+    Path: event:/up 4 to 5
+  downshiftEvents:
+  - Guid:
+      Data1: 933055378
+      Data2: 1198531436
+      Data3: 1169126843
+      Data4: -581211001
+    Path: event:/down 1 to 0
+  - Guid:
+      Data1: 1558882948
+      Data2: 1324969973
+      Data3: 409095080
+      Data4: -1394104254
+    Path: event:/down 2 to 1
+  - Guid:
+      Data1: -409836980
+      Data2: 1227088379
+      Data3: 475093657
+      Data4: 17866349
+    Path: event:/down 3 to 2
+  - Guid:
+      Data1: 942435070
+      Data2: 1165144394
+      Data3: -1594841202
+      Data4: -1599228562
+    Path: event:/down 4 to 3
+  - Guid:
+      Data1: -283955464
+      Data2: 1321724743
+      Data3: 1476534146
+      Data4: -1143482092
+    Path: event:/down 5 to 4
+  steerLeftEvent:
+    Guid:
+      Data1: -26928061
+      Data2: 1313305872
+      Data3: -632528971
+      Data4: -300766729
+    Path: event:/left and right
+  steerRightEvent:
+    Guid:
+      Data1: -26928061
+      Data2: 1313305872
+      Data3: -632528971
+      Data4: -300766729
+    Path: event:/left and right
+  crashSoundEvent:
+    Guid:
+      Data1: -104571958
+      Data2: 1174770586
+      Data3: 1946004372
+      Data4: -1583032368
+    Path: event:/car crash sound
+  crashOnCollision: 1
+  minCrashSpeedKmh: 2
+  engineBankName: updated sound of the engine
+  transitionDuration: 4
+  tapThreshold: 0.25
+  carRigidbody: {fileID: 0}
 --- !u!1 &1678573494
 GameObject:
   m_ObjectHideFlags: 0
@@ -2997,6 +3196,9 @@ PrefabInstance:
     - {fileID: 3840258458122547503, guid: dcfa53771dfaa0d4e8c867e1a7ff712c, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 359720868562907760, guid: dcfa53771dfaa0d4e8c867e1a7ff712c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1591506758}
     - targetCorrespondingSourceObject: {fileID: 2926646680973765134, guid: dcfa53771dfaa0d4e8c867e1a7ff712c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 427543953}

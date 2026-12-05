@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{fbbe6426-9ddf-459a-aaea-a684c25d68b0}">
+		<property name="name">
+			<value>RPM</value>
+		</property>
+		<relationship name="folder">
+			<destination>{d65cc9b9-4ef6-4c3a-9150-2ee4ea8f4d3b}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{33cdcb0f-7f37-490a-972b-023d9ad70e27}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{33cdcb0f-7f37-490a-972b-023d9ad70e27}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

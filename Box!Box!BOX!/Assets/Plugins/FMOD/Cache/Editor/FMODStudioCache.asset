@@ -1,33 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-7640515821788180462
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/decc4
-  m_EditorClassIdentifier: 
-  Path: event:/decc4
-  Guid:
-    Data1: 116036289
-    Data2: 1094323473
-    Data3: -163152230
-    Data4: -2003501113
-  Banks:
-  - {fileID: -5484539839232782520}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
---- !u!114 &-7596317117741908542
+--- !u!114 &-8855505935913746938
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -37,15 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/acceleration sounds .bank
+  m_Name: bank:/Master.strings.bank
   m_EditorClassIdentifier: 
-  Path: Fmod for BOXboxbox/Desktop/acceleration sounds .bank
-  Name: 'acceleration sounds '
-  StudioPath: 'bank:/acceleration sounds '
-  lastModified: 639315567449290032
-  FileSizes: []
+  Path: Fmod for BOXboxbox/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639320709610301107
+  FileSizes:
+  - Name: 
+    Value: 1856
   Exists: 1
---- !u!114 &-7009350878482633093
+--- !u!114 &-8711783950304049476
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -55,16 +30,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/acc2
+  m_Name: event:/down 5 to 4
   m_EditorClassIdentifier: 
-  Path: event:/acc2
+  Path: event:/down 5 to 4
   Guid:
-    Data1: 419286773
-    Data2: 1304966047
-    Data3: 1207490237
-    Data4: -1605390028
+    Data1: -283955464
+    Data2: 1321724743
+    Data3: 1476534146
+    Data4: -1143482092
   Banks:
-  - {fileID: -7596317117741908542}
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -72,7 +47,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-5484539839232782520
+--- !u!114 &-8646026123177476849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/dec 3 to 2
+  m_EditorClassIdentifier: 
+  Path: event:/dec 3 to 2
+  Guid:
+    Data1: 1234275405
+    Data2: 1080998327
+    Data3: -1023728478
+    Data4: 629664218
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-7990133734528507114
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -82,15 +84,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/deceleration sounds.bank
+  m_Name: bank:/Master.bank
   m_EditorClassIdentifier: 
-  Path: Fmod for BOXboxbox/Desktop/deceleration sounds.bank
-  Name: deceleration sounds
-  StudioPath: bank:/deceleration sounds
-  lastModified: 639315567449389773
+  Path: Audio Fmod box/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639319132286261603
   FileSizes: []
   Exists: 1
---- !u!114 &-5456709609517997774
+--- !u!114 &-7928476563372361874
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -100,16 +102,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/acc1
+  m_Name: event:/down 4 to 3
   m_EditorClassIdentifier: 
-  Path: event:/acc1
+  Path: event:/down 4 to 3
   Guid:
-    Data1: -1537077353
-    Data2: 1153357098
-    Data3: -541268566
-    Data4: 1614361513
+    Data1: 942435070
+    Data2: 1165144394
+    Data3: -1594841202
+    Data4: -1599228562
   Banks:
-  - {fileID: -7596317117741908542}
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -117,7 +119,106 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-4446262837397299218
+--- !u!114 &-7516457797819735584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/left and right
+  m_EditorClassIdentifier: 
+  Path: event:/left and right
+  Guid:
+    Data1: -26928061
+    Data2: 1313305872
+    Data3: -632528971
+    Data4: -300766729
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 331
+--- !u!114 &-7260392942524322757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/MainCarSound.bank
+  m_EditorClassIdentifier: 
+  Path: Fmod for BOXboxbox/Desktop/MainCarSound.bank
+  Name: MainCarSound
+  StudioPath: bank:/MainCarSound
+  lastModified: 639319110922918853
+  FileSizes: []
+  Exists: 1
+--- !u!114 &-7208434931444560371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/upshift 1 to 2
+  m_EditorClassIdentifier: 
+  Path: event:/upshift 1 to 2
+  Guid:
+    Data1: 1243320700
+    Data2: 1329990320
+    Data3: 2110542212
+    Data4: -438209887
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-7114100186752887871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/acc4
+  m_EditorClassIdentifier: 
+  Path: event:/acc4
+  Guid:
+    Data1: -1037690502
+    Data2: 1324396669
+    Data3: 992666261
+    Data4: 1750333223
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-6209033267991464916
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -131,12 +232,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Path: event:/acc5
   Guid:
-    Data1: -1913457482
-    Data2: 1108438654
-    Data3: -246199917
-    Data4: 1017834041
+    Data1: -2003385202
+    Data2: 1171346366
+    Data3: 1978674332
+    Data4: 2055063681
   Banks:
-  - {fileID: -7596317117741908542}
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -144,7 +245,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-303578074814197611
+--- !u!114 &-6033142607275923003
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -154,16 +255,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/decc3
+  m_Name: event:/steady at 2
   m_EditorClassIdentifier: 
-  Path: event:/decc3
+  Path: event:/steady at 2
   Guid:
-    Data1: -2128167926
-    Data2: 1231692646
-    Data3: 28667526
-    Data4: -1195898428
+    Data1: 369985048
+    Data2: 1149733422
+    Data3: 594506128
+    Data4: 717922220
   Banks:
-  - {fileID: -5484539839232782520}
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -171,6 +272,204 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &-4335530092568958777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/dec 2 to 1
+  m_EditorClassIdentifier: 
+  Path: event:/dec 2 to 1
+  Guid:
+    Data1: -964638214
+    Data2: 1283706623
+    Data3: 81490363
+    Data4: -162876759
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-3823648511680749968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/updated sound of the engine.bank
+  m_EditorClassIdentifier: 
+  Path: Fmod for BOXboxbox/Desktop/updated sound of the engine.bank
+  Name: updated sound of the engine
+  StudioPath: bank:/updated sound of the engine
+  lastModified: 639320706363765697
+  FileSizes: []
+  Exists: 1
+--- !u!114 &-3286507131329412805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/acc3
+  m_EditorClassIdentifier: 
+  Path: event:/acc3
+  Guid:
+    Data1: 318995156
+    Data2: 1221948280
+    Data3: -1406285159
+    Data4: 1535817446
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-1490330865430423992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/MainCarSound.bank
+  m_EditorClassIdentifier: 
+  Path: Audio Fmod box/Desktop/MainCarSound.bank
+  Name: MainCarSound
+  StudioPath: 
+  lastModified: 639319136289756249
+  FileSizes: []
+  Exists: 1
+--- !u!114 &-1472271054791539862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/CarEngineSound/Gear
+  m_EditorClassIdentifier: 
+  Name: Gear
+  StudioPath: 
+  Min: -1
+  Max: 5
+  Default: 0
+  ID:
+    data1: 2206830041
+    data2: 1321401240
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &-251639125886806300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/CarEngineSound
+  m_EditorClassIdentifier: 
+  Path: event:/CarEngineSound
+  Guid:
+    Data1: 730991007
+    Data2: 1226237091
+    Data3: 1698486950
+    Data4: 1109050248
+  Banks:
+  - {fileID: -7260392942524322757}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters:
+  - {fileID: 1763534896961528643}
+  - {fileID: -1472271054791539862}
+  - {fileID: 6655069453130742905}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-243679199255996648
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/steady at 3
+  m_EditorClassIdentifier: 
+  Path: event:/steady at 3
+  Guid:
+    Data1: 1194705540
+    Data2: 1262490219
+    Data3: -1318050156
+    Data4: 588656375
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-93337208976745264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/car crash sound
+  m_EditorClassIdentifier: 
+  Path: event:/car crash sound
+  Guid:
+    Data1: -104571958
+    Data2: 1174770586
+    Data3: 1946004372
+    Data4: -1583032368
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 500
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,49 +483,96 @@ MonoBehaviour:
   m_Name: FMODStudioCache
   m_EditorClassIdentifier: 
   EditorBanks:
-  - {fileID: 4831902593790744860}
-  - {fileID: 1088794709225337118}
-  - {fileID: -7596317117741908542}
-  - {fileID: -5484539839232782520}
+  - {fileID: -8855505935913746938}
+  - {fileID: 2157575352407661285}
+  - {fileID: -3823648511680749968}
   EditorEvents:
-  - {fileID: 1594121508184923685}
-  - {fileID: -5456709609517997774}
-  - {fileID: -4446262837397299218}
-  - {fileID: 8089247381724768015}
-  - {fileID: -7009350878482633093}
-  - {fileID: 5581499891586546859}
-  - {fileID: 6747283810724111132}
-  - {fileID: -303578074814197611}
-  - {fileID: 8226059801727114697}
-  - {fileID: -7640515821788180462}
+  - {fileID: 2290499916572557633}
+  - {fileID: 4134174113574913562}
+  - {fileID: -8646026123177476849}
+  - {fileID: 6842595533628387379}
+  - {fileID: 4147880951261130442}
+  - {fileID: -7114100186752887871}
+  - {fileID: -7208434931444560371}
+  - {fileID: 6268121162093308580}
+  - {fileID: 8549631234225241151}
+  - {fileID: -6209033267991464916}
+  - {fileID: 1793295353405357016}
+  - {fileID: 2228187252625702847}
+  - {fileID: 3775518821825628059}
+  - {fileID: 8082757264948004299}
+  - {fileID: -3286507131329412805}
+  - {fileID: -8711783950304049476}
+  - {fileID: -4335530092568958777}
+  - {fileID: -7928476563372361874}
+  - {fileID: -6033142607275923003}
+  - {fileID: 3523076695563408034}
+  - {fileID: -243679199255996648}
+  - {fileID: 2793425085520097582}
+  - {fileID: 3822736173598656248}
+  - {fileID: 5125391413276979661}
+  - {fileID: -93337208976745264}
+  - {fileID: -7516457797819735584}
   EditorParameters: []
   MasterBanks:
-  - {fileID: 1088794709225337118}
+  - {fileID: 2157575352407661285}
   StringsBanks:
-  - {fileID: 4831902593790744860}
+  - {fileID: -8855505935913746938}
   cacheVersion: 131861
-  cacheTime: 639315567449389773
+  cacheTime: 639320709610301107
   SerializableEventsDict:
-  - key: event:/acc4
+  - key: event:/dec 5 to 4
     index: 0
-  - key: event:/acc1
+  - key: event:/down 3 to 2
     index: 1
-  - key: event:/acc5
+  - key: event:/dec 3 to 2
     index: 2
-  - key: event:/acc3
-    index: 3
   - key: event:/acc2
+    index: 3
+  - key: event:/up 3 to 4
     index: 4
-  - key: event:/decc2
+  - key: event:/acc4
     index: 5
-  - key: event:/decc5
+  - key: event:/upshift 1 to 2
     index: 6
-  - key: event:/decc3
+  - key: event:/dec 4 to 3
     index: 7
-  - key: event:/decc1 (steady)
+  - key: event:/down 2 to 1
     index: 8
-  - key: event:/decc4
+  - key: event:/acc5
     index: 9
+  - key: event:/up 2 to 3
+    index: 10
+  - key: event:/up 4 to 5
+    index: 11
+  - key: event:/acc1
+    index: 12
+  - key: event:/steady at 1
+    index: 13
+  - key: event:/acc3
+    index: 14
+  - key: event:/down 5 to 4
+    index: 15
+  - key: event:/dec 2 to 1
+    index: 16
+  - key: event:/down 4 to 3
+    index: 17
+  - key: event:/steady at 2
+    index: 18
+  - key: event:/steady at 5
+    index: 19
+  - key: event:/steady at 3
+    index: 20
+  - key: event:/steady at 4
+    index: 21
+  - key: event:/dec 1 to 0
+    index: 22
+  - key: event:/down 1 to 0
+    index: 23
+  - key: event:/car crash sound
+    index: 24
+  - key: event:/left and right
+    index: 25
 --- !u!114 &1088794709225337118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,10 +588,34 @@ MonoBehaviour:
   Path: Fmod for BOXboxbox/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639315567449097191
+  lastModified: 639319110921367866
   FileSizes: []
   Exists: 1
---- !u!114 &1594121508184923685
+--- !u!114 &1763534896961528643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/CarEngineSound/RPM
+  m_EditorClassIdentifier: 
+  Name: RPM
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 2736476108
+    data2: 2626043
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &1793295353405357016
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -255,16 +625,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/acc4
+  m_Name: event:/up 2 to 3
   m_EditorClassIdentifier: 
-  Path: event:/acc4
+  Path: event:/up 2 to 3
   Guid:
-    Data1: 862414461
-    Data2: 1199329323
-    Data3: -1284105542
-    Data4: 1144021043
+    Data1: -970421597
+    Data2: 1333651690
+    Data3: -1780862066
+    Data4: 714664011
   Banks:
-  - {fileID: -7596317117741908542}
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -272,6 +642,298 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &1862807492879415681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/MainCarSound.bank
+  m_EditorClassIdentifier: 
+  Path: ../../../Documents/GitHub/Box-Box-BOX-/Box!Box!BOX!/Fmod for BOXboxbox/Desktop/MainCarSound.bank
+  Name: MainCarSound
+  StudioPath: bank:/MainCarSound
+  lastModified: 639319128275598971
+  FileSizes: []
+  Exists: 1
+--- !u!114 &1903978754612229914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: 
+  Path: Audio Fmod box/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639319132286301487
+  FileSizes:
+  - Name: 
+    Value: 960
+  Exists: 1
+--- !u!114 &2157575352407661285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: Fmod for BOXboxbox/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639320709610271195
+  FileSizes: []
+  Exists: 1
+--- !u!114 &2228187252625702847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/up 4 to 5
+  m_EditorClassIdentifier: 
+  Path: event:/up 4 to 5
+  Guid:
+    Data1: 577826979
+    Data2: 1286842781
+    Data3: 1515888267
+    Data4: 1111148686
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 1
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2290499916572557633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/dec 5 to 4
+  m_EditorClassIdentifier: 
+  Path: event:/dec 5 to 4
+  Guid:
+    Data1: 819289893
+    Data2: 1245874821
+    Data3: 2048322720
+    Data4: -489762873
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &2793425085520097582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/steady at 4
+  m_EditorClassIdentifier: 
+  Path: event:/steady at 4
+  Guid:
+    Data1: 2103314291
+    Data2: 1322892425
+    Data3: -547348804
+    Data4: 1923003786
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3523076695563408034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/steady at 5
+  m_EditorClassIdentifier: 
+  Path: event:/steady at 5
+  Guid:
+    Data1: -725795038
+    Data2: 1132978465
+    Data3: -121106757
+    Data4: -455625497
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3775518821825628059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/acc1
+  m_EditorClassIdentifier: 
+  Path: event:/acc1
+  Guid:
+    Data1: -179886925
+    Data2: 1310250164
+    Data3: -1635612002
+    Data4: -1984316724
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &3822736173598656248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/dec 1 to 0
+  m_EditorClassIdentifier: 
+  Path: event:/dec 1 to 0
+  Guid:
+    Data1: 1997746526
+    Data2: 1262663647
+    Data3: 69422486
+    Data4: -1846150691
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &4134174113574913562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/down 3 to 2
+  m_EditorClassIdentifier: 
+  Path: event:/down 3 to 2
+  Guid:
+    Data1: -409836980
+    Data2: 1227088379
+    Data3: 475093657
+    Data4: 17866349
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &4147880951261130442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/up 3 to 4
+  m_EditorClassIdentifier: 
+  Path: event:/up 3 to 4
+  Guid:
+    Data1: 1627865448
+    Data2: 1214917811
+    Data3: 1248396728
+    Data4: -457151934
+  Banks:
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &4744531799062332848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: 
+  Path: ../../../Documents/GitHub/Box-Box-BOX-/Box!Box!BOX!/Fmod for BOXboxbox/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639319128274735964
+  FileSizes:
+  - Name: 
+    Value: 960
+  Exists: 1
 --- !u!114 &4831902593790744860
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -287,12 +949,12 @@ MonoBehaviour:
   Path: Fmod for BOXboxbox/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639315567449186956
+  lastModified: 639319110921387814
   FileSizes:
   - Name: 
-    Value: 1216
+    Value: 960
   Exists: 1
---- !u!114 &5581499891586546859
+--- !u!114 &5125391413276979661
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -302,16 +964,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/decc2
+  m_Name: event:/down 1 to 0
   m_EditorClassIdentifier: 
-  Path: event:/decc2
+  Path: event:/down 1 to 0
   Guid:
-    Data1: 72606980
-    Data2: 1102050632
-    Data3: -703607110
-    Data4: 1090837374
+    Data1: 933055378
+    Data2: 1198531436
+    Data3: 1169126843
+    Data4: -581211001
   Banks:
-  - {fileID: -5484539839232782520}
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -319,7 +981,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &6747283810724111132
+--- !u!114 &6268121162093308580
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -329,16 +991,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/decc5
+  m_Name: event:/dec 4 to 3
   m_EditorClassIdentifier: 
-  Path: event:/decc5
+  Path: event:/dec 4 to 3
   Guid:
-    Data1: -261936379
-    Data2: 1206069610
-    Data3: 1743762342
-    Data4: -1092334502
+    Data1: -1507158147
+    Data2: 1264188226
+    Data3: 127973791
+    Data4: 1570663131
   Banks:
-  - {fileID: -5484539839232782520}
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -346,7 +1008,31 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &8089247381724768015
+--- !u!114 &6655069453130742905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/CarEngineSound/Throttle
+  m_EditorClassIdentifier: 
+  Name: Throttle
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 200541495
+    data2: 2946317614
+  Type: 0
+  IsGlobal: 0
+  Labels: []
+  Exists: 1
+--- !u!114 &6842595533628387379
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -356,16 +1042,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/acc3
+  m_Name: event:/acc2
   m_EditorClassIdentifier: 
-  Path: event:/acc3
+  Path: event:/acc2
   Guid:
-    Data1: -462153233
-    Data2: 1118674863
-    Data3: -1126356852
-    Data4: 1071314489
+    Data1: 1043334747
+    Data2: 1293881408
+    Data3: 1438082969
+    Data4: -2050742272
   Banks:
-  - {fileID: -7596317117741908542}
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -373,7 +1059,7 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &8226059801727114697
+--- !u!114 &8082757264948004299
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -383,16 +1069,43 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/decc1 (steady)
+  m_Name: event:/steady at 1
   m_EditorClassIdentifier: 
-  Path: event:/decc1 (steady)
+  Path: event:/steady at 1
   Guid:
-    Data1: -1159168752
-    Data2: 1274286901
-    Data3: -936103770
-    Data4: 1459110167
+    Data1: 1416141252
+    Data2: 1181125371
+    Data3: -1329997677
+    Data4: -346215265
   Banks:
-  - {fileID: -5484539839232782520}
+  - {fileID: -3823648511680749968}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &8549631234225241151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/down 2 to 1
+  m_EditorClassIdentifier: 
+  Path: event:/down 2 to 1
+  Guid:
+    Data1: 1558882948
+    Data2: 1324969973
+    Data3: 409095080
+    Data4: -1394104254
+  Banks:
+  - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -400,3 +1113,21 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &8835291690128209231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: ../../../Documents/GitHub/Box-Box-BOX-/Box!Box!BOX!/Fmod for BOXboxbox/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639319128274716018
+  FileSizes: []
+  Exists: 1
