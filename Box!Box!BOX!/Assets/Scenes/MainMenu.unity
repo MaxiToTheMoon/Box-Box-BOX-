@@ -2299,7 +2299,10 @@ MonoBehaviour:
     <b>Riccardo
     Pilotto</b>
 
-    2D illustrations & 3D assets'
+    2D illustrations & 3D assets
+
+
+    FMOD by Firelight Technologies Pty Ltd.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2c3986277d7510944bb19af685937414, type: 2}
   m_sharedMaterial: {fileID: -6913689506530228282, guid: 2c3986277d7510944bb19af685937414, type: 2}
