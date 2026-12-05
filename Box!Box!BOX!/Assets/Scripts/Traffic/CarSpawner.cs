@@ -46,6 +46,9 @@ public class CarSpawner : MonoBehaviour
             return;
         }
 
+        if (RaceManager.Instance != null)
+            spawnInterval = RaceManager.Instance.TrafficSpawnInterval;
+
         playerCarTransform = player.transform;
 
         carPool = new GameObject[poolSize];

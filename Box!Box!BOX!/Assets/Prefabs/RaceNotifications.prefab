@@ -257,6 +257,7 @@ MonoBehaviour:
   positionText: {fileID: 7448424029983381215}
   bannerDuration: 2.5
   resultsPanel: {fileID: 813015927915119093}
+  trophyTexture: {fileID: 2800000, guid: c18b959b1cf34750ae6bd03a369ac350, type: 3}
   titleText: {fileID: 5288825891156810338}
   finalPositionText: {fileID: 3574840477086271734}
   retryButton: {fileID: 3730410997653974241}
@@ -1447,7 +1448,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BOX! BOX! BOX!  /  FINAL RESULT
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: defff45a457edbd4680e88f222a30300, type: 2}
   m_sharedMaterial: {fileID: 6000068492948150678, guid: defff45a457edbd4680e88f222a30300, type: 2}

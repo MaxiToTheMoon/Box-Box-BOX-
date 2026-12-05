@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class RaceNotificationsUI : MonoBehaviour
 {
@@ -16,12 +17,17 @@ public class RaceNotificationsUI : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Button retryButton;
     [SerializeField] private UnityEngine.UI.Button menuButton;
 
+    [SerializeField] private Texture2D trophyTexture;
+    private UnityEngine.UI.RawImage trophyImage;
+
     private RaceManager race;
     private SceneFader fader;
     private string pendingMessage;
     private Color pendingColor;
+    private float pendingDuration;
     private bool pendingResult;
     private bool pausedByResults;
+    private bool tutorialShown;
     private float previousTimeScale;
 
     public void Initialize(RaceManager raceManager)
@@ -44,13 +50,25 @@ public class RaceNotificationsUI : MonoBehaviour
         race.OnPositionChanged += QueuePositionMessage;
         race.RaceFinished += HandleRaceFinished;
         race.RaceReset += ClearNotifications;
+        SceneManager.sceneLoaded += HandleSceneLoaded;
         fader.TransitionCompleted += ShowPendingNotification;
         retryButton.onClick.AddListener(Retry);
         menuButton.onClick.AddListener(ReturnToMenu);
     }
 
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name != "DrivingScene" || tutorialShown) return;
+
+        tutorialShown = true;
+        pendingMessage = "DRIVING CONTROLS\nA / D - STEER\nLEFT CLICK - SHIFT UP\nHOLD RIGHT CLICK - BRAKE";
+        pendingColor = Color.white;
+        pendingDuration = 5f;
+    }
+
     private void QueuePositionMessage(int previous, int current)
     {
+        pendingDuration = bannerDuration;
         int difference = previous - current;
         int count = Mathf.Abs(difference);
 
@@ -102,12 +120,13 @@ public class RaceNotificationsUI : MonoBehaviour
         if (string.IsNullOrEmpty(pendingMessage)) return;
 
         string message = pendingMessage;
+        float duration = pendingDuration;
         pendingMessage = null;
         StopAllCoroutines();
-        StartCoroutine(ShowBanner(message, pendingColor));
+        StartCoroutine(ShowBanner(message, pendingColor, duration));
     }
 
-    private IEnumerator ShowBanner(string message, Color color)
+    private IEnumerator ShowBanner(string message, Color color, float duration)
     {
         positionText.text = message;
         positionText.enableAutoSizing = true;
@@ -117,7 +136,7 @@ public class RaceNotificationsUI : MonoBehaviour
         positionBanner.alpha = 0f;
 
         yield return Fade(positionBanner, 1f, 0.2f);
-        yield return new WaitForSecondsRealtime(bannerDuration);
+        yield return new WaitForSecondsRealtime(duration);
         yield return Fade(positionBanner, 0f, 0.2f);
     }
 
@@ -129,6 +148,7 @@ public class RaceNotificationsUI : MonoBehaviour
             : race.Position <= 3 ? "PODIUM FINISH!" : "RACE FINISHED";
         finalPositionText.text = $"You finished P{race.Position} out of {race.Competitors}";
         finalPositionText.text += $"\n<size=75%>Final component penalty: +{race.LastPenaltySeconds:0.##} s</size>";
+        SetTrophyVisible(race.Position == 1);
 
         resultsPanel.alpha = 0f;
         resultsPanel.interactable = true;
@@ -179,8 +199,10 @@ public class RaceNotificationsUI : MonoBehaviour
     private void ClearNotifications()
     {
         StopAllCoroutines();
+        tutorialShown = false;
         pendingMessage = null;
         pendingResult = false;
+        SetTrophyVisible(false);
         positionBanner.alpha = 0f;
         positionBanner.interactable = false;
         positionBanner.blocksRaycasts = false;
@@ -188,6 +210,32 @@ public class RaceNotificationsUI : MonoBehaviour
         resultsPanel.interactable = false;
         resultsPanel.blocksRaycasts = false;
         ResumeTime();
+    }
+
+    private void SetTrophyVisible(bool visible)
+    {
+        if (visible && trophyImage == null && trophyTexture != null)
+            CreateTrophyPreview();
+
+        if (trophyImage != null)
+            trophyImage.gameObject.SetActive(visible);
+    }
+
+    private void CreateTrophyPreview()
+    {
+        var imageObject = new GameObject("TrophyImage", typeof(RectTransform),
+            typeof(UnityEngine.UI.RawImage));
+        trophyImage = imageObject.GetComponent<UnityEngine.UI.RawImage>();
+        trophyImage.rectTransform.SetParent(finalPositionText.rectTransform, false);
+        trophyImage.rectTransform.sizeDelta = new Vector2(196f, 196f * trophyTexture.height / trophyTexture.width);
+        finalPositionText.ForceMeshUpdate();
+        var textInfo = finalPositionText.textInfo;
+        float baseline = textInfo.lineInfo[textInfo.lineCount - 1].baseline;
+        // The preview has six transparent pixels below the base.
+        trophyImage.rectTransform.pivot = new Vector2(0.5f, 6f / trophyTexture.height);
+        trophyImage.rectTransform.anchoredPosition = new Vector2(-258f, baseline);
+        trophyImage.texture = trophyTexture;
+        trophyImage.raycastTarget = false;
     }
 
     private void ResumeTime()
@@ -208,6 +256,7 @@ public class RaceNotificationsUI : MonoBehaviour
 
         if (fader != null)
             fader.TransitionCompleted -= ShowPendingNotification;
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
         if (retryButton != null)
             retryButton.onClick.RemoveListener(Retry);
         if (menuButton != null)

@@ -25,8 +25,8 @@ public class TrafficHandler : MonoBehaviour
     {
         if(CompareTag("Player"))
         {
-        Destroy(this);
-        return;
+            enabled = false;
+            Destroy(this);
         }
     }
 
