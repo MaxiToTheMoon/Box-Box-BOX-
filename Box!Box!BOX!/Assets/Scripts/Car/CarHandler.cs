@@ -178,8 +178,23 @@ public class CarHandler : MonoBehaviour
 
 	public void ShiftUp()
   {
-    if (currentGear < maxGear)
-      currentGear++;
+    if (currentGear >= maxGear)
+        return;
+
+    if (currentGear > 0)
+    {
+        // Velocità massima della marcia attuale
+        float requiredSpeed = maxSpeedPerGear[currentGear - 1];
+
+        // Controlla se abbiamo raggiunto la velocità richiesta
+        if (CurrentSpeed < requiredSpeed)
+        {
+            return;
+        }
+    }
+
+    // Aumenta effettivamente la marcia
+    currentGear++;
   }
 
 	private void AutoDownshift()
@@ -203,6 +218,9 @@ public class CarHandler : MonoBehaviour
 	float EXPLOSION_SPEED_THRESHOLD = 15f;
     private void OnCollisionEnter(Collision collision)
     {
+			// Ignora le collisioni con i bordi della strada
+			if (collision.collider.CompareTag("RoadBarrier"))
+				return;
 
 			if(!isPlayer){
 				if(collision.transform.root.CompareTag("Untagged"))

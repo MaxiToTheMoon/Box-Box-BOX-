@@ -106,6 +106,9 @@ public class RaceManager : MonoBehaviour
     public int TotalLaps => totalLaps;
     public int Competitors => competitors;
     public int CurrentLap => Mathf.Min(CompletedLaps + 1, totalLaps);
+    public float TargetTime => targetTime;
+    public int TargetDistance => length;
+
     public bool IsRaceFinished => CompletedLaps >= totalLaps;
     public bool IsFinalPit => CurrentLap == TotalLaps && !IsRaceFinished;
     public float RunTime => IsDriving ? Time.time - runStartTime : DriveTime;
@@ -115,6 +118,7 @@ public class RaceManager : MonoBehaviour
     
     private void Awake()
     {
+
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);

@@ -74,7 +74,7 @@ public class TrafficHandler : MonoBehaviour
     private void OnEnable()
     {
         //set random speed
-        carHandler.SetTrafficSpeed(Random.Range(10, 20));
+        carHandler.SetTrafficSpeed(Random.Range(15f, 30f));
 
         updateCoroutine = StartCoroutine(UpdateLessOftenCO());
     }

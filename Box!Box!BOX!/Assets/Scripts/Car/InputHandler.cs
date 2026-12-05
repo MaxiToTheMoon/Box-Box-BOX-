@@ -28,9 +28,9 @@ public class InputHandler : MonoBehaviour
 
         //Keyboard input
         if (Keyboard.current != null) {
-            if (Keyboard.current.aKey.isPressed)
+            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
                 input.x -= 1;
-            if (Keyboard.current.dKey.isPressed)
+            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
                 input.x += 1;
 
             if (Keyboard.current.rKey.wasPressedThisFrame)
@@ -38,10 +38,10 @@ public class InputHandler : MonoBehaviour
 
             if (Mouse.current != null)
             {
-                if (Mouse.current.leftButton.wasPressedThisFrame)
+                if (Mouse.current.leftButton.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
                     carHandler.ShiftUp();
                     
-                if (Mouse.current.rightButton.isPressed)
+                if (Mouse.current.rightButton.isPressed || Keyboard.current.sKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame)
                     input.y -= 1;
             }
         }

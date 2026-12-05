@@ -6,7 +6,7 @@ public class CarSpawner : MonoBehaviour
 {
     [Header("Pool")]
     [SerializeField] GameObject[] carPrefabs;
-    [SerializeField] int poolSize = 20;
+    [SerializeField] int poolSize = 30;
     GameObject[] carPool;
 
     Transform playerCarTransform;
@@ -16,10 +16,10 @@ public class CarSpawner : MonoBehaviour
     [SerializeField] float minSpawnAhead = 40f;
     [SerializeField] float maxSpawnAhead = 160f;
 
-    [SerializeField] float minSpawnGap = 22f;
-    [SerializeField] float maxSpawnGap = 38f;
+    [SerializeField] float minSpawnGap = 16f;
+    [SerializeField] float maxSpawnGap = 26f;
 
-    [SerializeField] float spawnInterval = 1.5f;
+    [SerializeField] float spawnInterval = 0.8f;
     [SerializeField] float spawnHeightOffset = 0.113f;
 
     float nextSpawnZ;
@@ -59,6 +59,11 @@ public class CarSpawner : MonoBehaviour
         }
 
         nextSpawnZ = playerCarTransform.position.z + initialSpawnDistance;
+
+        //if (RaceManager.Instance != null)
+        //{
+        //    spawnInterval = RaceManager.Instance.TrafficSpawnInterval;
+        //}
 
         StartCoroutine(UpdateLessOftenCO());
     }
