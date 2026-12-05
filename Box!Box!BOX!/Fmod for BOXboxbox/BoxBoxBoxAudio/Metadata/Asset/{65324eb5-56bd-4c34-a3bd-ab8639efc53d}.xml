@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{65324eb5-56bd-4c34-a3bd-ab8639efc53d}">
+		<property name="assetPath">
+			<value>V6_FMOD_Export_v2/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{88fdbbf0-5a55-479e-8e1d-4dddf74994d7}</destination>
+		</relationship>
+	</object>
+</objects>

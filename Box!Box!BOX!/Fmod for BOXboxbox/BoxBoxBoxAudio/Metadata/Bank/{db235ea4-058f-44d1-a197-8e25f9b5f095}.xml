@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Bank" id="{db235ea4-058f-44d1-a197-8e25f9b5f095}">
+		<property name="name">
+			<value>updated sound of the engine</value>
+		</property>
+		<relationship name="folder">
+			<destination>{3ad25775-44dd-4a51-a79a-1223d78ecd63}</destination>
+		</relationship>
+	</object>
+</objects>
