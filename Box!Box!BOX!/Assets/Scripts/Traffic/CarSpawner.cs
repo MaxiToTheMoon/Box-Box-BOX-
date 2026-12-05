@@ -63,10 +63,10 @@ public class CarSpawner : MonoBehaviour
 
         nextSpawnZ = playerCarTransform.position.z + initialSpawnDistance;
 
-        //if (RaceManager.Instance != null)
-        //{
-        //    spawnInterval = RaceManager.Instance.TrafficSpawnInterval;
-        //}
+        if (RaceManager.Instance != null)
+        {
+            spawnInterval = RaceManager.Instance.TrafficSpawnInterval;
+        }
 
         StartCoroutine(UpdateLessOftenCO());
     }
