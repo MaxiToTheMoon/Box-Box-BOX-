@@ -33,20 +33,16 @@ public class TrafficHandler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float steerInput = 0.0f;
-
-        float[] lanes = oppositeDirection ? Utils.OppositeDirectionLanes : Utils.PlayerDirectionLanes;
-
-        float desiredPositionX = lanes[drivingLane];
+        float desiredPositionX =
+            Utils.TrafficLanes[drivingLane].xPosition;
 
         float difference = desiredPositionX - transform.position.x;
 
-        steerInput = difference * Mathf.Sign(transform.right.x);
+        float steerInput = difference * Mathf.Sign(transform.right.x);
 
         float accelerationInput = isCarAhead ? -1f : 1f;
 
         carHandler.SetInput(new Vector2(steerInput, accelerationInput));
-
     }
 
     IEnumerator UpdateLessOftenCO()

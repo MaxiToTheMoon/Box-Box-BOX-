@@ -109,18 +109,13 @@ public class CarSpawner : MonoBehaviour
         if (carToSpawn == null)
             return;
 
-        // Scegliamo una corsia casuale
-        bool oppositeDirection  = Random.value < 0.5f;
+        // Scegliamo casualmente una delle 4 corsie
+        int laneIndex = Random.Range(0, Utils.TrafficLanes.Length);
 
-        // Selezioniamo le corsie compatibili con la direzione
-        float[] lanes = oppositeDirection
-            ? Utils.OppositeDirectionLanes
-            : Utils.PlayerDirectionLanes;
-        
-        // Scegliamo una corsia
-        int laneIndex = Random.Range(0, lanes.Length);
+        Utils.TrafficLane selectedLane = Utils.TrafficLanes[laneIndex];
 
-        float spawnX = lanes[laneIndex];
+        float spawnX = selectedLane.xPosition;
+        bool oppositeDirection = selectedLane.oppositeDirection;
 
         // Posizione di spawn
         Vector3 spawnPosition = new Vector3(
