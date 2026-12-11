@@ -3,7 +3,6 @@ using System.Runtime.CompilerServices;
 using TMPro;
 using Unity.IO.LowLevel.Unsafe;
 using Unity.Mathematics;
-using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.XR;
 using System.Collections;

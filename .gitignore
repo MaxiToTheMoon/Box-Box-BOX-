@@ -85,6 +85,9 @@ mono_crash.*
 tmpinst-dir.stamp
 
 # Builds
+/Box!Box!BOX!/WebBuild/
+/Box!Box!BOX!/WindowsBuild/
+/Box!Box!BOX!/WindowsBuild.zip
 /Box!Box!BOX!/*_BackUpThisFolder_ButDontShipItWithYourGame/
 /Box!Box!BOX!/*_BurstDebugInformation_DoNotShip/
 *.apk
