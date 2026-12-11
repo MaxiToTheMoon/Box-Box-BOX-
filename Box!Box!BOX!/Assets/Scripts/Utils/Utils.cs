@@ -2,15 +2,23 @@ using UnityEngine;
 
 public static class Utils
 {
-    public static float[] PlayerDirectionLanes =
+    public struct TrafficLane
     {
-        0.51f,
-        1.51f
-    };
+        public float xPosition;
+        public bool oppositeDirection;
 
-    public static float[] OppositeDirectionLanes =
+        public TrafficLane(float x, bool opposite)
+        {
+            xPosition = x;
+            oppositeDirection = opposite;
+        }
+    }
+
+    public static readonly TrafficLane[] TrafficLanes =
     {
-        -0.61f,
-        -1.61f
+        new TrafficLane(0.74f, false),  // Corsia 1
+        new TrafficLane(1.33f, false),  // Corsia 2
+        new TrafficLane(-0.94f, true),  // Corsia 3
+        new TrafficLane(-1.56f, true)   // Corsia 4
     };
 }
