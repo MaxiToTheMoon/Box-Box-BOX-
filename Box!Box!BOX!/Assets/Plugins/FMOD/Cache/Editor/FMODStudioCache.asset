@@ -15,7 +15,7 @@ MonoBehaviour:
   Path: Fmod for BOXboxbox/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639320709610301107
+  lastModified: 639320745610301107
   FileSizes:
   - Name: 
     Value: 1856
@@ -267,11 +267,11 @@ MonoBehaviour:
   - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 6500
 --- !u!114 &-4335530092568958777
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -314,7 +314,7 @@ MonoBehaviour:
   Path: Fmod for BOXboxbox/Desktop/updated sound of the engine.bank
   Name: updated sound of the engine
   StudioPath: bank:/updated sound of the engine
-  lastModified: 639320706363765697
+  lastModified: 639336558655217220
   FileSizes: []
   Exists: 1
 --- !u!114 &-3286507131329412805
@@ -438,11 +438,11 @@ MonoBehaviour:
   - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 6500
 --- !u!114 &-93337208976745264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -519,7 +519,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -8855505935913746938}
   cacheVersion: 131861
-  cacheTime: 639320709610301107
+  cacheTime: 639336558655217220
   SerializableEventsDict:
   - key: event:/dec 5 to 4
     index: 0
@@ -695,7 +695,7 @@ MonoBehaviour:
   Path: Fmod for BOXboxbox/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639320709610271195
+  lastModified: 639320745610271195
   FileSizes: []
   Exists: 1
 --- !u!114 &2228187252625702847
@@ -774,11 +774,11 @@ MonoBehaviour:
   - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 6500
 --- !u!114 &3523076695563408034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -801,11 +801,11 @@ MonoBehaviour:
   - {fileID: -3823648511680749968}
   IsStream: 0
   Is3D: 0
-  IsOneShot: 1
+  IsOneShot: 0
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 6500
 --- !u!114 &3775518821825628059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1085,7 +1085,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 6500
 --- !u!114 &8549631234225241151
 MonoBehaviour:
   m_ObjectHideFlags: 0

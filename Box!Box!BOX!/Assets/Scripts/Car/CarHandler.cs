@@ -243,5 +243,8 @@ public class CarHandler : MonoBehaviour
 
         currentGear = 0;
         isExploded = false;
+
+        var soundEngine = GetComponentInChildren<CarSoundEngine>() ?? FindFirstObjectByType<CarSoundEngine>();
+        soundEngine?.ResetAfterRespawn(); //to reload the sound after a crash
     }
 }
