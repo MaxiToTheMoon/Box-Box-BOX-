@@ -84,6 +84,9 @@ sysinfo.txt
 mono_crash.*
 tmpinst-dir.stamp
 
+# Local VS Code settings
+/.vscode/
+
 # Builds
 /Box!Box!BOX!/WebBuild/
 /Box!Box!BOX!/WebBuild.zip
