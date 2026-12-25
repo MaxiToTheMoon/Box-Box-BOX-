@@ -22,8 +22,12 @@ public class CarSpawner : MonoBehaviour
     [SerializeField] float spawnInterval = 0.8f;
     [SerializeField] float spawnHeightOffset = 0.113f;
 
-    float nextSpawnZ;
+    float nextEncounterPlayerZ;
     float timeLastCarSpawned = -Mathf.Infinity;
+    float pairedSpawnTime = float.PositiveInfinity;
+    int pairedLane;
+    Vector3 pairedPosition;
+    float pairedSpeed;
 
     WaitForSeconds wait = new WaitForSeconds(0.25f);
 
@@ -61,12 +65,7 @@ public class CarSpawner : MonoBehaviour
             carPool[i].SetActive(false);
         }
 
-        nextSpawnZ = playerCarTransform.position.z + initialSpawnDistance;
-
-        if (RaceManager.Instance != null)
-        {
-            spawnInterval = RaceManager.Instance.TrafficSpawnInterval;
-        }
+        nextEncounterPlayerZ = playerCarTransform.position.z;
 
         StartCoroutine(UpdateLessOftenCO());
     }
@@ -76,6 +75,7 @@ public class CarSpawner : MonoBehaviour
         while (true)
         {
             CleanupCarsBeyondView();
+            SpawnPairedCar();
             SpawnNewCars();
 
             yield return wait;
@@ -84,68 +84,102 @@ public class CarSpawner : MonoBehaviour
 
     void SpawnNewCars()
     {
-        if (Time.time - timeLastCarSpawned < spawnInterval)
+        float playerZ = playerCarTransform.position.z;
+        if (Time.time < pairedSpawnTime && !float.IsPositiveInfinity(pairedSpawnTime))
             return;
 
-        if (nextSpawnZ < playerCarTransform.position.z + minSpawnAhead)
+        if (Time.time - timeLastCarSpawned < spawnInterval || playerZ < nextEncounterPlayerZ)
+            return;
+
+        GameObject firstCar = FindAvailableCar();
+        if (firstCar == null)
+            return;
+
+        var (clearChance, pairChance, extraLead, oncomingChance) = RaceManager.SelectedDifficulty switch
         {
-            nextSpawnZ = playerCarTransform.position.z + minSpawnAhead;
+            RaceManager.Difficulty.Easy => (0.55f, 0.10f, 50f, 0f),
+            RaceManager.Difficulty.Hard => (0.32f, 0.40f, 20f, 0.65f),
+            _ => (0.45f, 0.25f, 35f, 0.35f)
+        };
+        float roll = Random.value;
+        bool clearSameDirection = roll < clearChance;
+        bool pair = roll >= 1f - pairChance;
+        float laneMidpoint = (Utils.TrafficLanes[0].xPosition + Utils.TrafficLanes[1].xPosition) * 0.5f;
+        int playerLane = playerCarTransform.position.x < laneMidpoint ? 0 : 1;
+        int lane = clearSameDirection ? Random.Range(2, 4) : pair ? Random.Range(0, 2) : playerLane;
+        float spawnZ = playerZ + Mathf.Clamp(initialSpawnDistance + extraLead, minSpawnAhead, maxSpawnAhead);
+        Vector3 firstPosition = SpawnPosition(lane, spawnZ);
+        if (!IsSpawnClear(firstPosition))
+            return;
+
+        float speed = clearSameDirection ? Random.Range(26f, 34f) : Random.Range(15f, 20f);
+        ActivateCar(firstCar, lane, firstPosition, speed);
+        if (pair)
+        {
+            pairedLane = 1 - lane;
+            pairedPosition = SpawnPosition(pairedLane, spawnZ - Random.Range(3f, 7f));
+            pairedSpeed = speed + Random.Range(-1f, 1f);
+            pairedSpawnTime = Time.time + Random.Range(0.25f, 0.65f);
+
+            if (Random.value < oncomingChance)
+            {
+                const int innerOpposingLane = 2;
+                Vector3 oncomingPosition = SpawnPosition(innerOpposingLane, spawnZ - Random.Range(12f, 20f));
+                GameObject oncomingCar = FindAvailableCar();
+                if (oncomingCar != null && IsSpawnClear(oncomingPosition))
+                    ActivateCar(oncomingCar, innerOpposingLane, oncomingPosition, Random.Range(26f, 34f));
+            }
         }
 
-        if (nextSpawnZ > playerCarTransform.position.z + maxSpawnAhead)
+        timeLastCarSpawned = Time.time;
+        nextEncounterPlayerZ = playerZ + Random.Range(minSpawnGap, maxSpawnGap);
+    }
+
+    void SpawnPairedCar()
+    {
+        if (Time.time < pairedSpawnTime)
             return;
 
-        GameObject carToSpawn = null;
+        pairedSpawnTime = float.PositiveInfinity;
+        if (pairedPosition.z < playerCarTransform.position.z + minSpawnAhead || !IsSpawnClear(pairedPosition))
+            return;
 
+        GameObject car = FindAvailableCar();
+        if (car != null)
+            ActivateCar(car, pairedLane, pairedPosition, pairedSpeed);
+    }
+
+    GameObject FindAvailableCar()
+    {
         foreach (GameObject car in carPool)
         {
-            if (car.activeInHierarchy)
-                continue;
-
-            carToSpawn = car;
-            break;
+            if (!car.activeInHierarchy)
+                return car;
         }
+        return null;
+    }
 
-        if (carToSpawn == null)
-            return;
+    Vector3 SpawnPosition(int lane, float z)
+    {
+        return new Vector3(Utils.TrafficLanes[lane].xPosition, spawnHeightOffset, z);
+    }
 
-        // Scegliamo casualmente una delle 4 corsie
-        int laneIndex = Random.Range(0, Utils.TrafficLanes.Length);
-
-        Utils.TrafficLane selectedLane = Utils.TrafficLanes[laneIndex];
-
-        float spawnX = selectedLane.xPosition;
-        bool oppositeDirection = selectedLane.oppositeDirection;
-
-        // Posizione di spawn
-        Vector3 spawnPosition = new Vector3(
-            spawnX,
-            spawnHeightOffset,
-            playerCarTransform.position.z + 100
-        );
-
-        // Controllo collisioni
-        if (Physics.OverlapBoxNonAlloc(
+    bool IsSpawnClear(Vector3 spawnPosition)
+    {
+        return Physics.OverlapBoxNonAlloc(
             spawnPosition,
             new Vector3(0.35f, 1f, 8f),
             overlappedCheckColliders,
             Quaternion.identity,
             otherCarsLayerMask
-        ) > 0)
-        {
-            return;
-        }
+        ) == 0;
+    }
 
-        // Configuriamo la macchina prima di attivarla
-        TrafficHandler trafficHandler =
-            carToSpawn.GetComponent<TrafficHandler>();
-
-        trafficHandler.ConfigureDirection(laneIndex, oppositeDirection);
-
-        carToSpawn.transform.position = spawnPosition;
-        carToSpawn.SetActive(true);
-
-        timeLastCarSpawned = Time.time;
+    void ActivateCar(GameObject car, int lane, Vector3 position, float speed)
+    {
+        car.GetComponent<TrafficHandler>().ConfigureDirection(lane, speed);
+        car.transform.position = position;
+        car.SetActive(true);
     }
 
     void CleanupCarsBeyondView()
