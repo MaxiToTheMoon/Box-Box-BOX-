@@ -77,12 +77,11 @@ public class PitActionButton : MonoBehaviour
             background.type = normalImageType;
             background.color = normalColor;
             if (textBacking != null) textBacking.SetActive(false);
-            label.text = normalText;
+            label.text = $"{normalText}\n<size=36%>Get spares while your team keeps racing.</size>";
             label.color = normalTextColor;
-            label.enableAutoSizing = normalAutoSizing;
-            label.fontSize = normalFontSize;
-            label.fontSizeMin = normalMinSize;
-            label.fontSizeMax = normalMaxSize;
+            label.enableAutoSizing = true;
+            label.fontSizeMin = Mathf.Min(normalMinSize, 24f);
+            label.fontSizeMax = normalAutoSizing ? normalMaxSize : normalFontSize;
         }
     }
 

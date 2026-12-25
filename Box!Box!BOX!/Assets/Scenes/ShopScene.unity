@@ -615,6 +615,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   capacity: 6
+  easyCapacityOverride: 4
   slotPrefab: {fileID: 4946372249826358444, guid: f0af187e0a54dbb458cb150d93706d21, type: 3}
   slotsParent: {fileID: 167836010}
   initialItems: []
@@ -892,6 +893,7 @@ MonoBehaviour:
   capacity: 12
   slotPrefab: {fileID: 2569186215359352584, guid: 315f92311513f594aadc778f7bb0f242, type: 3}
   slotsParent: {fileID: 385985521}
+  filterStockByActiveParts: 1
   initialItems:
   - {fileID: 11400000, guid: b0c61bc1c31a7ef43aa5df8547f2b629, type: 2}
   - {fileID: 11400000, guid: 5fc7f6039505ad841b01d7c46618ea5c, type: 2}
