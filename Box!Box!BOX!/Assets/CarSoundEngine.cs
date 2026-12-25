@@ -64,9 +64,6 @@ public class CarSoundEngine : MonoBehaviour
 
     void Start()
     {
-        AudioListener.pause = false;
-        if (Time.timeScale == 0f) Time.timeScale = 1f;
-
         if (carRigidbody == null)
             carRigidbody = GetComponentInParent<Rigidbody>();
 
@@ -98,13 +95,7 @@ public class CarSoundEngine : MonoBehaviour
             yield return null;
         }
 
-        Bus masterBus = RuntimeManager.GetBus("bus:/");
-        if (masterBus.isValid())
-        {
-            masterBus.setPaused(false);
-            masterBus.setMute(false);
-            masterBus.setVolume(1.0f);
-        }
+        GameAudioSettings.Apply();
     }
 
     void OnDestroy()
@@ -119,7 +110,7 @@ public class CarSoundEngine : MonoBehaviour
 
     void Update()
     {
-        if (isCrashed) return;
+        if (PauseMenuController.BlockDrivingInput || Time.timeScale == 0f || SceneFader.Instance.IsTransitioning || isCrashed) return;
 
         if (carRigidbody != null)
         {
@@ -130,20 +121,17 @@ public class CarSoundEngine : MonoBehaviour
         // Steering Input (A = Left, D = Right): plays ONLY while held AND car is advancing
         HandleSteeringAudio();
 
-        // Left-Click OR Up-Arrow: Shift Up
-        if ((Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.UpArrow)) && !isHoldingDownshift)
+        if (Input.GetKeyDown(KeyCode.LeftShift) && !isHoldingDownshift)
         {
             ShiftUp();
         }
 
-        // Right-Click OR Down-Arrow Pressed: Begin downshift
-        if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.DownArrow))
+        if (BrakeHeld && (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.Space)))
         {
             StartHoldDownshift();
         }
 
-        // Right-Click OR Down-Arrow Released
-        if ((Input.GetMouseButtonUp(1) || Input.GetKeyUp(KeyCode.DownArrow)) && isHoldingDownshift)
+        if (!BrakeHeld && isHoldingDownshift)
         {
             float heldTime = Time.time - downshiftHoldStartTime;
             if (heldTime > tapThreshold && gearBeforeDownshift > 1)
@@ -152,6 +140,9 @@ public class CarSoundEngine : MonoBehaviour
             }
         }
     }
+
+    private static bool BrakeHeld =>
+        Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) || Input.GetKey(KeyCode.Space);
 
     private bool IsCarAdvancing()
     {
@@ -180,8 +171,8 @@ public class CarSoundEngine : MonoBehaviour
             return;
         }
 
-        bool pressingLeft = Input.GetKey(KeyCode.A);
-        bool pressingRight = Input.GetKey(KeyCode.D);
+        bool pressingLeft = Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow);
+        bool pressingRight = Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow);
 
         int desiredDirection = 0;
         if (pressingLeft && !pressingRight) desiredDirection = -1;
@@ -218,6 +209,7 @@ public class CarSoundEngine : MonoBehaviour
         if (gameObject != null)
             RuntimeManager.AttachInstanceToGameObject(activeSteerInstance, gameObject);
 
+        GameAudioSettings.Track(activeSteerInstance, GameSettings.Volume.Effects);
         activeSteerInstance.start();
     }
 
@@ -240,7 +232,7 @@ public class CarSoundEngine : MonoBehaviour
         if (speedKmh > 0.5f)
             hasMovedThisRun = true;
 
-        if (speedKmh <= 0.05f && hasMovedThisRun && !Input.GetMouseButton(0) && !Input.GetKey(KeyCode.UpArrow))
+        if (speedKmh <= 0.05f && hasMovedThisRun && !Input.GetKey(KeyCode.W) && !Input.GetKey(KeyCode.UpArrow))
         {
             ForceStaticSilence();
         }
@@ -327,7 +319,7 @@ public class CarSoundEngine : MonoBehaviour
                 yield break;
             }
 
-            if (!Input.GetMouseButton(1) && !Input.GetKey(KeyCode.DownArrow))
+            if (!BrakeHeld)
             {
                 isHoldingDownshift = false;
                 EventReference steadyRef = GetSafeEvent(steadyEvents, currentGear - 1);
@@ -430,6 +422,7 @@ public class CarSoundEngine : MonoBehaviour
         if (gameObject != null)
             RuntimeManager.AttachInstanceToGameObject(activeShiftOneShot, gameObject);
 
+        GameAudioSettings.Track(activeShiftOneShot, GameSettings.Volume.Effects);
         activeShiftOneShot.start();
     }
 
@@ -447,6 +440,7 @@ public class CarSoundEngine : MonoBehaviour
         if (gameObject != null)
             RuntimeManager.AttachInstanceToGameObject(activeEngineInstance, gameObject);
 
+        GameAudioSettings.Track(activeEngineInstance, GameSettings.Volume.Engine);
         activeEngineInstance.start();
     }
 
@@ -476,7 +470,11 @@ public class CarSoundEngine : MonoBehaviour
 
         if (!crashSoundEvent.IsNull)
         {
-            RuntimeManager.PlayOneShot(crashSoundEvent, transform.position);
+            var crash = RuntimeManager.CreateInstance(crashSoundEvent);
+            crash.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position));
+            GameAudioSettings.Track(crash, GameSettings.Volume.Effects);
+            crash.start();
+            crash.release();
         }
     }
 

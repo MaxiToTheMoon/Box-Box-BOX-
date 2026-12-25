@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class InputHandler : MonoBehaviour
 {
@@ -17,7 +16,7 @@ public class InputHandler : MonoBehaviour
 
     void Update()
     {
-        if (Time.timeScale == 0f || SceneFader.Instance.IsTransitioning ||
+        if (PauseMenuController.BlockDrivingInput || Time.timeScale == 0f || SceneFader.Instance.IsTransitioning ||
             (RaceManager.Instance != null && RaceManager.Instance.IsRaceFinished))
         {
             carHandler.SetInput(Vector2.zero);
@@ -26,24 +25,21 @@ public class InputHandler : MonoBehaviour
 
         Vector2 input = Vector2.zero;
 
-        //Keyboard input
-        if (Keyboard.current != null) {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard != null)
+        {
+            if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
                 input.x -= 1;
-            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
+            if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
                 input.x += 1;
 
-            if (Keyboard.current.rKey.wasPressedThisFrame)
-                SceneFader.Instance.LoadScene(SceneManager.GetActiveScene().name);
+            if (keyboard.leftShiftKey.wasPressedThisFrame)
+                carHandler.ShiftUp();
 
-            if (Mouse.current != null)
-            {
-                if (Mouse.current.leftButton.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame)
-                    carHandler.ShiftUp();
-                    
-                if (Mouse.current.rightButton.isPressed || Keyboard.current.sKey.isPressed || Keyboard.current.spaceKey.isPressed || Keyboard.current.downArrowKey.isPressed)
-                    input.y -= 1;
-            }
+            if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed || keyboard.spaceKey.isPressed)
+                input.y = -1f;
+            else if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
+                input.y = 1f;
         }
 
         carHandler.SetInput(input);
