@@ -20,8 +20,8 @@ public class PitRepairDropTarget : MonoBehaviour, IDropHandler
         if (preview == null) CreatePreview();
 
         preview.text = part == null
-            ? "<color=#FFC26B><b>CANNOT FIT THIS SPARE</b></color>"
-            : "<size=70%><color=#69DE91><b>RELEASE TO FIT</b></color></size>\n" +
+            ? "<color=#FFC26B><b>CANNOT FIX WITH THIS SPARE</b></color>"
+            : "<size=70%><color=#69DE91><b>RELEASE TO FIX</b></color></size>\n" +
               $"{part.partName}   |   {part.condition}% condition";
         preview.transform.parent.gameObject.SetActive(true);
     }

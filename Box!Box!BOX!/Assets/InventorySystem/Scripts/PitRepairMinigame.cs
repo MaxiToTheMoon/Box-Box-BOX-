@@ -90,8 +90,8 @@ public sealed class PitRepairMinigame : MonoBehaviour
         SetNeedle(0f);
         partTitle.text = part.partName.ToUpperInvariant();
         prompt.text = zones.Length == 1
-            ? $"{startingCondition}% condition  ·  Fit to restore to 100%"
-            : $"{startingCondition}% condition  ·  Stop the marker to fit the spare";
+            ? $"{startingCondition}% condition  ·  Press FIX to restore to 100%"
+            : $"{startingCondition}% condition  ·  Stop the marker to fix the part";
         LayoutZones();
         result.gameObject.SetActive(false);
         modal.SetActive(true);
@@ -159,7 +159,7 @@ public sealed class PitRepairMinigame : MonoBehaviour
         {
             39 => "QUICK FIX",
             69 => "SOLID FIX",
-            _ => zones.Length == 1 ? "FULLY RESTORED" : "PERFECT FIT"
+            _ => zones.Length == 1 ? "FULLY RESTORED" : "PERFECT FIX"
         };
         resultTitle.color = selected.Color;
         resultValues.text = $"{startingCondition}% → {selected.Condition}%";
@@ -249,7 +249,7 @@ public sealed class PitRepairMinigame : MonoBehaviour
         needle = AddImage(bar, "Marker", Color.white).rectTransform;
         needle.gameObject.AddComponent<UnityEngine.UI.Outline>().effectColor = Color.black;
 
-        fitButton = AddButton<FitPressButton>(panel, "FIT", new Vector2(8f, 20f), new Vector2(168f, 70f), Confirm);
+        fitButton = AddButton<FitPressButton>(panel, "FIX", new Vector2(8f, 20f), new Vector2(168f, 70f), Confirm);
         UnityEngine.UI.Button cancel = AddButton<UnityEngine.UI.Button>(panel, "CANCEL", new Vector2(-168f, 20f),
             new Vector2(-8f, 70f), CloseAttempt);
         fitButton.navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = cancel };
@@ -259,16 +259,16 @@ public sealed class PitRepairMinigame : MonoBehaviour
         // Float above the pit inventory, centered beneath the car and clear of the GO button.
         RectTransform strip = AddImage(layer, "RepairResult", PanelColor).rectTransform;
         Vector2 resultAnchor = new(0.5f, 0.30f);
-        Place(strip, resultAnchor, resultAnchor, new Vector2(-175f, 14f), new Vector2(175f, 122f));
+        Place(strip, resultAnchor, resultAnchor, new Vector2(-195f, 14f), new Vector2(195f, 138f));
         result = strip.gameObject.AddComponent<CanvasGroup>();
         result.interactable = false;
         result.blocksRaycasts = false;
-        resultPart = AddLabel(strip, "RepairedPart", 20f, new Color32(209, 218, 228, 255));
-        Place(resultPart.rectTransform, Vector2.up, Vector2.one, new Vector2(12f, -32f), new Vector2(-12f, -6f));
-        resultTitle = AddLabel(strip, "Outcome", 22f, Color.white);
-        Place(resultTitle.rectTransform, Vector2.up, Vector2.one, new Vector2(16f, -60f), new Vector2(-16f, -32f));
-        resultValues = AddLabel(strip, "Condition", 34f, Color.white);
-        Place(resultValues.rectTransform, Vector2.zero, Vector2.right, new Vector2(16f, 7f), new Vector2(-16f, 49f));
+        resultPart = AddLabel(strip, "RepairedPart", 24f, new Color32(209, 218, 228, 255));
+        Place(resultPart.rectTransform, Vector2.up, Vector2.one, new Vector2(12f, -38f), new Vector2(-12f, -8f));
+        resultTitle = AddLabel(strip, "Outcome", 26f, Color.white);
+        Place(resultTitle.rectTransform, Vector2.up, Vector2.one, new Vector2(16f, -70f), new Vector2(-16f, -38f));
+        resultValues = AddLabel(strip, "Condition", 40f, Color.white);
+        Place(resultValues.rectTransform, Vector2.zero, Vector2.right, new Vector2(16f, 8f), new Vector2(-16f, 54f));
         result.gameObject.SetActive(false);
     }
 

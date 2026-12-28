@@ -23,7 +23,9 @@ internal sealed class HowToPlayGuide
         ("Driving", "DrivingScene", new Vector2(.91f,.86f), 25f, "Steer with <b>A/D or Left/Right</b>. Reach the distance target to enter the shop; splits show time ahead or behind.\nPress <b>R</b> to self-destruct and respawn, or <b>P</b> to pause. Enable <b>Show commands</b> in Options to keep the controls visible."),
         ("Gear Shifting", "DrivingScene", new Vector2(.85f,.075f), -28f, "<b>W or Up:</b> accelerate   <b>S, Down or Space:</b> brake\n<b>Left Shift:</b> engage first gear or shift up when the green arrow lights up. Gears drop automatically as you slow."),
         ("Parts Shop", "ShopScene", new Vector2(.82f,.57f), 12f, "The shelves carry only parts listed in <b>Car Status</b>. Drag the spares you need into the trunk: <b>4 slots on Easy, 6 on Medium and Hard</b>. Select <b>BOX!</b> to return to the pits."),
-        ("Back at the Pits", "PitScene", new Vector2(.638f,.404f), 143f, "Drag a matching spare from the trunk or pit inventory onto the car. Check the repair preview before releasing: fitting the spare restores the part to 100% and consumes the spare. Store extras in the pit inventory."),
+        ("Back at the Pits", "PitScene", new Vector2(.638f,.404f), 143f, "Drag a matching spare from the trunk or pit inventory onto the car to start a repair. Store unused spares in the pit inventory."),
+        ("Fix a Part", "RepairMinigame", new Vector2(.5f,.5f), 0f, "Press <b>FIX</b> when the marker reaches the green zone for the best repair: orange <b>39%</b>, yellow <b>69%</b>, green <b>100%</b>. Only improvements are offered. If 100% is the only result, press <b>FIX</b> to confirm."),
+        ("Check the Repair", "RepairResult", new Vector2(.5f,.36f), 0f, "The result shows the repaired part and its condition before and after. A successful fix consumes the spare; <b>CANCEL</b> leaves both the part and the spare unchanged."),
         ("Component Wear", "PitScene", new Vector2(.177f,.779f), 158f, "Parts wear after each supply run. <b>Wear per lap</b> shows the possible loss; <b>Penalty / Max</b> shows the current and worst-case time cost.\nAt 70% condition or higher there is no penalty. It increases below 70%, 40% and 20%."),
         ("Race Progression", "PitScene", new Vector2(.57f,.93f), 32f, "Repeat the supply loop until the final lap. Drive time plus departure penalties is compared with the target: each full <b>GAP</b> (5 s) gains or costs one place.\nOn the final lap, repair before selecting <b>FINISH THE RACE</b>: only remaining penalties count.")
     };
@@ -74,10 +76,12 @@ internal sealed class HowToPlayGuide
         var step = Pages[page];
         heading.text = $"{page + 1} / {Pages.Length}   {step.title}";
         instructions.text = step.instructions;
-        photo.texture = Resources.Load<Texture2D>("HowToPlay/" + step.photo);
+        photo.texture = Resources.Load<Texture2D>("HowToPlay/" + step.photo)
+            ?? Resources.Load<Texture2D>("HowToPlay/PitScene");
         if (photo.texture != null) aspect.aspectRatio = (float)photo.texture.width / photo.texture.height;
         // Size and position the annotation relative to the fitted photo, not the canvas.
         Vector2 arrowSize = new Vector2(.14f, .14f * aspect.aspectRatio * .4f);
+        arrow.gameObject.SetActive(step.arrowAngle != 0f);
         arrow.anchorMin = step.arrowTip - new Vector2(arrowSize.x, arrowSize.y * .5f);
         arrow.anchorMax = step.arrowTip + new Vector2(0f, arrowSize.y * .5f);
         arrow.sizeDelta = arrow.anchoredPosition = Vector2.zero;
