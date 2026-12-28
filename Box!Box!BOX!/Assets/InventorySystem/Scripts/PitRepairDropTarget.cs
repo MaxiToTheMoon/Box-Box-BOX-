@@ -3,10 +3,13 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-/// <summary>Consumes a spare part only after the race car accepts its replacement.</summary>
+/// <summary>Starts a fitting attempt when a compatible spare is dropped on the car.</summary>
 public class PitRepairDropTarget : MonoBehaviour, IDropHandler
 {
+    [SerializeField] private TMP_FontAsset repairFont;
+
     private TextMeshProUGUI preview;
+    private PitRepairMinigame minigame;
 
     public void ShowPreview(Item item)
     {
@@ -18,8 +21,8 @@ public class PitRepairDropTarget : MonoBehaviour, IDropHandler
 
         preview.text = part == null
             ? "<color=#FFC26B><b>CANNOT FIT THIS SPARE</b></color>"
-            : "<size=70%><color=#69DE91><b>RELEASE TO REPAIR</b></color></size>\n" +
-              $"{part.partName}   {part.condition}% → 100%   |   −{part.PenaltySeconds:0.##} s penalty";
+            : "<size=70%><color=#69DE91><b>RELEASE TO FIT</b></color></size>\n" +
+              $"{part.partName}   |   {part.condition}% condition";
         preview.transform.parent.gameObject.SetActive(true);
     }
 
@@ -65,6 +68,8 @@ public class PitRepairDropTarget : MonoBehaviour, IDropHandler
         InventoryDragController controller = slot != null ? slot.DragController : null;
         if (controller == null || controller.SourceSlot != slot || slot.item == null) return;
 
-        controller.TryRepairOnCar();
+        if (minigame == null) minigame = gameObject.AddComponent<PitRepairMinigame>();
+        if (minigame.TryOpen(slot, repairFont))
+            controller.EndDrag();
     }
 }

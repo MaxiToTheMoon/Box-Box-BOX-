@@ -227,12 +227,15 @@ public class RaceManager : MonoBehaviour
     }
 
     // Call after a replacement has actually been fitted; consume its inventory item only on success.
-    public bool TryRepairPart(string partName)
+    public bool TryRepairPart(string partName) => TryRepairPart(partName, 100);
+
+    public bool TryRepairPart(string partName, int targetCondition)
     {
         CarPartCondition part = GetRepairablePart(partName);
-        if (part == null) return false;
+        if (part == null || targetCondition <= part.condition || targetCondition > 100)
+            return false;
 
-        part.condition = 100;
+        part.condition = targetCondition;
         PartsChanged?.Invoke();
         return true;
     }

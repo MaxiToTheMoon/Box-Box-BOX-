@@ -76,19 +76,6 @@ public class InventoryDragController : MonoBehaviour
             dragIcon.rectTransform.position = position;
     }
 
-    public bool TryRepairOnCar()
-    {
-        if (sourceSlot == null || sourceSlot.item == null || RaceManager.Instance == null)
-            return false;
-
-        if (!RaceManager.Instance.TryRepairPart(sourceSlot.item.itemName))
-            return false;
-
-        sourceSlot.Clear();
-        EndDrag();
-        return true;
-    }
-
     public void DropOn(InventorySlot destination)
     {
         if (sourceSlot == null || destination == null)
