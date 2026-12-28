@@ -258,6 +258,13 @@ public class CarHandler : MonoBehaviour
     {
         yield return new WaitForSeconds(respawnDelay);
 
+        if (isPlayer)
+        {
+            var nextPhysicsStep = new WaitForFixedUpdate();
+            while (HasTrafficAtRespawn(spawnPosition))
+                yield return nextPhysicsStep;
+        }
+
         explodeHandler.ResetParts(spawnPosition);
 
         rb.position = spawnPosition;
@@ -274,5 +281,19 @@ public class CarHandler : MonoBehaviour
         yield return new WaitForSeconds(respawnProtectionTime);
 
         isRespawnProtected = false;
+    }
+
+    private bool HasTrafficAtRespawn(Vector3 spawnPosition)
+    {
+        // Include a little longitudinal clearance for traffic approaching the spawn.
+        Vector3 halfExtents = new(0.35f, 0.6f, 1.2f);
+        foreach (Collider obstacle in Physics.OverlapBox(spawnPosition, halfExtents,
+            Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore))
+        {
+            if (obstacle.transform.root.CompareTag("TrafficCar"))
+                return true;
+        }
+
+        return false;
     }
 }
