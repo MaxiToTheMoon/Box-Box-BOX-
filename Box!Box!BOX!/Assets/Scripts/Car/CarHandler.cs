@@ -42,9 +42,12 @@ public class CarHandler : MonoBehaviour
 
 
   //Respawn
-  [SerializeField] float respawnDelay = 5f;
+  [SerializeField] float respawnDelay = 1.5f;
 
-	bool isPlayer = true;
+    [SerializeField] float respawnProtectionTime = 1.5f;
+    bool isRespawnProtected = false;
+
+    bool isPlayer = true;
 	bool isTrafficCar = false;
 
   void Start()
@@ -223,7 +226,7 @@ public class CarHandler : MonoBehaviour
 					return;
 			}
 
-		if (isExploded)
+		if (isExploded || isRespawnProtected)
 			return;
 
         Vector3 spawnPosition = new Vector3(
@@ -255,5 +258,11 @@ public class CarHandler : MonoBehaviour
 
         currentGear = 0;
         isExploded = false;
+
+        isRespawnProtected = true;
+
+        yield return new WaitForSeconds(respawnProtectionTime);
+
+        isRespawnProtected = false;
     }
 }
