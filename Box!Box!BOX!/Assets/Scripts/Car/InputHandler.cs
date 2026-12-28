@@ -28,6 +28,9 @@ public class InputHandler : MonoBehaviour
         Keyboard keyboard = Keyboard.current;
         if (keyboard != null)
         {
+            if (keyboard.rKey.wasPressedThisFrame)
+                carHandler.TrySelfDestruct();
+
             if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
                 input.x -= 1;
             if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)

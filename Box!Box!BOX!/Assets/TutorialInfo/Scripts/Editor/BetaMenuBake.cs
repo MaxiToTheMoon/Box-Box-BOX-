@@ -98,7 +98,7 @@ public static class BetaMenuBake
         var m=root.AddComponent<PauseMenuController>();var parent=root.transform;
         m.drivingHint=Box("Driving hints",parent,.025f,.015f,.66f,.049f);
         var hint=Paint(m.drivingHint,Dark);hint.raycastTarget=false;
-        Text(hint.transform,"Keys","STEER: A/D or LEFT/RIGHT   •   GAS: W or UP   •   BRAKE: S, DOWN or SPACE   •   SHIFT UP: LEFT SHIFT   •   PAUSE: P",0,0,1,1,22);
+        Text(hint.transform,"Keys","STEER: A/D or LEFT/RIGHT   •   GAS: W or UP   •   BRAKE: S, DOWN or SPACE   •   SHIFT UP: LEFT SHIFT   •   SELF-DESTRUCT: R   •   PAUSE: P",0,0,1,1,22);
         m.pausePanel=Panel(parent,"Run paused");var p=m.pausePanel.transform;
         m.resume=Button(p,"Resume",.35f,.67f,.65f,.76f);m.restart=Button(p,"Restart",.35f,.55f,.65f,.64f);
         m.options=Button(p,"Options",.35f,.43f,.65f,.52f);m.instructions=Button(p,"How to play",.35f,.31f,.65f,.40f);
@@ -116,7 +116,7 @@ public static class BetaMenuBake
         o.effects=Volume(a,"Sound effects",.36f,out o.effectsValue);
         o.mute=Button(a,"Mute all",.32f,.06f,.68f,.24f);
         o.controlsPage=Box("Controls reference",s,.14f,.19f,.86f,.68f);
-        Text(o.controlsPage.transform,"Driving","<b>DRIVING</b>\nW / Up   •   Hold to accelerate\nLeft Shift   •   Engage first gear or shift up; downshift is automatic\nA / D or Left / Right   •   Steer\nS / Down / Space   •   Hold to brake",0,.28f,1,1,31);
+        Text(o.controlsPage.transform,"Driving","<b>DRIVING</b>\nW / Up   •   Hold to accelerate\nLeft Shift   •   Engage first gear or shift up; downshift is automatic\nA / D or Left / Right   •   Steer\nS / Down / Space   •   Hold to brake\nR   •   Self-destruct and respawn",0,.28f,1,1,31);
         Text(o.controlsPage.transform,"Pits","<b>PITS & SHOP</b>   Drag and drop to move parts or fit a spare at the pits.\n<b>PAUSE</b>   P pauses, resumes or goes back one screen.",0,0,1,.28f,29);
         o.gameplayPage=Box("Gameplay settings",s,.17f,.20f,.83f,.67f);
         o.showControls=Button(o.gameplayPage.transform,"Show commands: off",.23f,.51f,.77f,.72f);

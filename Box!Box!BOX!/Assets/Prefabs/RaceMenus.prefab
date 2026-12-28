@@ -2166,7 +2166,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "<b>DRIVING</b>\nW / Up   \u2022   Hold to accelerate\nLeft Shift   \u2022
     Engage first gear or shift up; downshift is automatic\nA / D or Left / Right
-    \u2022   Steer\nS / Down / Space   \u2022   Hold to brake"
+    \u2022   Steer\nS / Down / Space   \u2022   Hold to brake\nR   \u2022   Self-destruct and respawn"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d616a96cdc8058f4cb3f6ffdd414db58, type: 2}
   m_sharedMaterial: {fileID: 3641886913405327937, guid: d616a96cdc8058f4cb3f6ffdd414db58, type: 2}
@@ -2476,7 +2476,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "STEER: A/D or LEFT/RIGHT   \u2022   GAS: W or UP   \u2022   BRAKE: S, DOWN or SPACE   \u2022   SHIFT UP: LEFT SHIFT   \u2022   PAUSE: P"
+  m_text: "STEER: A/D or LEFT/RIGHT   \u2022   GAS: W or UP   \u2022   BRAKE: S, DOWN or SPACE   \u2022   SHIFT UP: LEFT SHIFT   \u2022   SELF-DESTRUCT: R   \u2022   PAUSE: P"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d616a96cdc8058f4cb3f6ffdd414db58, type: 2}
   m_sharedMaterial: {fileID: 3641886913405327937, guid: d616a96cdc8058f4cb3f6ffdd414db58, type: 2}

@@ -226,8 +226,19 @@ public class CarHandler : MonoBehaviour
 					return;
 			}
 
-		if (isExploded || isRespawnProtected)
-			return;
+        StartExplosion(forceFullExplosion: false);
+    }
+
+    public void TrySelfDestruct()
+    {
+        if (isPlayer)
+            StartExplosion(forceFullExplosion: true);
+    }
+
+    private void StartExplosion(bool forceFullExplosion)
+    {
+        if (isExploded || isRespawnProtected || explodeHandler == null)
+            return;
 
         Vector3 spawnPosition = new Vector3(
 			carStartPositionX,
@@ -236,8 +247,7 @@ public class CarHandler : MonoBehaviour
 		);
 		
         Vector3 velocity = rb.linearVelocity;
-        float impactSpeed = rb.linearVelocity.magnitude;
-        explodeHandler.Explode(velocity, impactSpeed >= EXPLOSION_SPEED_THRESHOLD);
+        explodeHandler.Explode(velocity, forceFullExplosion || velocity.magnitude >= EXPLOSION_SPEED_THRESHOLD);
         isExploded = true;
 
         StartCoroutine(RespawnCar(spawnPosition));
