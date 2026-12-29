@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{91eda5d9-b687-47a5-8514-aa2cddde533e}">
+		<property name="assetPath">
+			<value>car_horn_cute.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.57999999999999996</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{88fdbbf0-5a55-479e-8e1d-4dddf74994d7}</destination>
+		</relationship>
+	</object>
+</objects>

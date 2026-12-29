@@ -26,15 +26,12 @@ public class CarSoundEngine : MonoBehaviour
     [Header("Deceleration Events (0 = dec 1 to 0, 1 = dec 2 to 1, 2 = dec 3 to 2, 3 = dec 4 to 3, 4 = dec 5 to 4)")]
     [SerializeField] private EventReference[] decelerationEvents;
 
-    [Header("Upshift Events (0 = upshift 1 to 2, 1 = up 2 to 3, 2 = up 3 to 4, 3 = up 4 to 5)")]
-    [SerializeField] private EventReference[] upshiftEvents;
-
-    [Header("Downshift Events (0 = down 1 to 0, 1 = down 2 to 1, 2 = down 3 to 2, 3 = down 4 to 3, 4 = down 5 to 4)")]
-    [SerializeField] private EventReference[] downshiftEvents;
-
     [Header("Steering Audio (A = Left, D = Right)")]
     [SerializeField] private EventReference steerLeftEvent;
     [SerializeField] private EventReference steerRightEvent;
+
+    [Header("Horn Audio (T = Honk)")]
+    [SerializeField] private EventReference hornEvent;
 
     [Header("Crash Audio")]
     [SerializeField] private EventReference crashSoundEvent;
@@ -53,7 +50,6 @@ public class CarSoundEngine : MonoBehaviour
     private int currentSteerDirection = 0; // -1 = Left, 0 = None, 1 = Right
 
     private EventInstance activeEngineInstance;
-    private EventInstance activeShiftOneShot;
     private EventInstance activeSteerInstance;
 
     public int CurrentGear => carHandler != null ? carHandler.currentGear : 0;
@@ -118,6 +114,7 @@ public class CarSoundEngine : MonoBehaviour
         }
 
         HandleSteeringAudio(speed);
+        HandleHornAudio();
     }
 
     private AudioState EvaluateState(int gear, float speed, bool isBraking)
@@ -159,26 +156,18 @@ public class CarSoundEngine : MonoBehaviour
 
         if (IsSteady(toState, out int steadyGear))
         {
-            StopShiftOneShotImmediate();
             StartEngineEvent(GetSafeEvent(steadyEvents, steadyGear - 1), FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             return;
         }
 
         if (IsAcc(toState, out int accGear))
         {
-            // Play upshift one-shot when stepping UP from a previous Steady gear (1->2, 2->3, 3->4, 4->5)
-            if (IsSteady(fromState, out int fromSteadyGear) && accGear > fromSteadyGear && fromSteadyGear >= 1)
-            {
-                PlayUpshiftOneShot(fromSteadyGear);
-            }
-
             StartEngineEvent(GetSafeEvent(accelerationEvents, accGear - 1), FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
             return;
         }
 
         if (IsDec(toState, out int decGear))
         {
-            PlayShiftOneShot(downshiftEvents, decGear - 1);
             StartEngineEvent(GetSafeEvent(decelerationEvents, decGear - 1), FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
         }
     }
@@ -258,56 +247,32 @@ public class CarSoundEngine : MonoBehaviour
         }
     }
 
-    private void PlayUpshiftOneShot(int fromGear)
-    {
-        if (upshiftEvents == null || upshiftEvents.Length == 0) return;
-
-        if (upshiftEvents.Length >= 5)
-        {
-            PlayShiftOneShot(upshiftEvents, Mathf.Clamp(fromGear, 0, upshiftEvents.Length - 1));
-            return;
-        }
-
-        if (fromGear >= 1)
-        {
-            PlayShiftOneShot(upshiftEvents, Mathf.Clamp(fromGear - 1, 0, upshiftEvents.Length - 1));
-        }
-    }
-
     private void HandleSteeringAudio(float speed)
     {
         if (speed <= zeroSpeedThreshold)
         {
-            if (currentSteerDirection != 0 || activeSteerInstance.isValid())
+            if (activeSteerInstance.isValid())
                 StopSteeringSoundImmediate();
             return;
         }
 
-        bool pressingLeft = Input.GetKey(KeyCode.A);
-        bool pressingRight = Input.GetKey(KeyCode.D);
-
-        int desiredDirection = 0;
-        if (pressingLeft && !pressingRight) desiredDirection = -1;
-        else if (pressingRight && !pressingLeft) desiredDirection = 1;
-
-        if (desiredDirection != currentSteerDirection)
+        if (Input.GetKeyDown(KeyCode.A))
         {
-            currentSteerDirection = desiredDirection;
-
-            if (desiredDirection == 0)
-            {
-                StopSteeringSoundImmediate();
-            }
-            else if (desiredDirection == -1)
-            {
-                StartSteeringSound(steerLeftEvent);
-            }
-            else
-            {
-                EventReference rightRef = steerRightEvent.IsNull ? steerLeftEvent : steerRightEvent;
-                StartSteeringSound(rightRef);
-            }
+            currentSteerDirection = -1;
+            StartSteeringSound(steerLeftEvent);
         }
+        else if (Input.GetKeyDown(KeyCode.D))
+        {
+            currentSteerDirection = 1;
+            EventReference rightRef = steerRightEvent.IsNull ? steerLeftEvent : steerRightEvent;
+            StartSteeringSound(rightRef);
+        }
+    }
+
+    private void HandleHornAudio()
+    {
+        if (Input.GetKeyDown(KeyCode.T) && !hornEvent.IsNull)
+            RuntimeManager.PlayOneShot(hornEvent, transform.position);
     }
 
     private void StartSteeringSound(EventReference steerRef)
@@ -337,28 +302,6 @@ public class CarSoundEngine : MonoBehaviour
         return array[Mathf.Clamp(index, 0, array.Length - 1)];
     }
 
-    private void PlayShiftOneShot(EventReference[] shiftArray, int index)
-    {
-        EventReference shiftRef = GetSafeEvent(shiftArray, index);
-        if (shiftRef.IsNull) return;
-
-        StopShiftOneShotImmediate();
-
-        activeShiftOneShot = RuntimeManager.CreateInstance(shiftRef);
-        RuntimeManager.AttachInstanceToGameObject(activeShiftOneShot, gameObject);
-        activeShiftOneShot.start();
-    }
-
-    private void StopShiftOneShotImmediate()
-    {
-        if (activeShiftOneShot.isValid())
-        {
-            activeShiftOneShot.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-            activeShiftOneShot.release();
-            activeShiftOneShot.clearHandle();
-        }
-    }
-
     private void StartEngineEvent(EventReference eventRef, FMOD.Studio.STOP_MODE stopMode)
     {
         if (activeEngineInstance.isValid())
@@ -383,7 +326,6 @@ public class CarSoundEngine : MonoBehaviour
             activeEngineInstance.release();
             activeEngineInstance.clearHandle();
         }
-        StopShiftOneShotImmediate();
         StopSteeringSoundImmediate();
     }
 

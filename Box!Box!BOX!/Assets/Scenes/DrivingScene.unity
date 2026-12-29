@@ -2018,182 +2018,134 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71dfb6d7597ab6f43bb20345c51773db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  carHandler: {fileID: 0}
   accelerationEvents:
   - Guid:
-      Data1: -179886925
-      Data2: 1310250164
-      Data3: -1635612002
-      Data4: -1984316724
-    Path: event:/acc1
+      Data1: -659262143
+      Data2: 1224513692
+      Data3: 116048782
+      Data4: 844171970
+    Path: event:/Sound engine V2/acc 0 to 1
   - Guid:
-      Data1: 1043334747
-      Data2: 1293881408
-      Data3: 1438082969
-      Data4: -2050742272
-    Path: event:/acc2
+      Data1: 1641344906
+      Data2: 1080300617
+      Data3: 1518965411
+      Data4: 1141813904
+    Path: event:/Sound engine V2/acc 1 to 2
   - Guid:
-      Data1: 318995156
-      Data2: 1221948280
-      Data3: -1406285159
-      Data4: 1535817446
-    Path: event:/acc3
+      Data1: -1070137404
+      Data2: 1298771148
+      Data3: -2084544608
+      Data4: 596591985
+    Path: event:/Sound engine V2/acc 2 to 3
   - Guid:
-      Data1: -1037690502
-      Data2: 1324396669
-      Data3: 992666261
-      Data4: 1750333223
-    Path: event:/acc4
+      Data1: 1989138633
+      Data2: 1217425434
+      Data3: 1705318323
+      Data4: -1235768992
+    Path: event:/Sound engine V2/acc 3 to 4
   - Guid:
-      Data1: -2003385202
-      Data2: 1171346366
-      Data3: 1978674332
-      Data4: 2055063681
-    Path: event:/acc5
+      Data1: -994650288
+      Data2: 1139618247
+      Data3: -735594328
+      Data4: 1136674998
+    Path: event:/Sound engine V2/acc 4 to 5
   steadyEvents:
   - Guid:
-      Data1: 1416141252
-      Data2: 1181125371
-      Data3: -1329997677
-      Data4: -346215265
-    Path: event:/steady at 1
+      Data1: 981541946
+      Data2: 1105129833
+      Data3: 1572726930
+      Data4: -1582871880
+    Path: event:/Sound engine V2/steady 1
   - Guid:
-      Data1: 369985048
-      Data2: 1149733422
-      Data3: 594506128
-      Data4: 717922220
-    Path: event:/steady at 2
+      Data1: 204565087
+      Data2: 1164252935
+      Data3: -865981287
+      Data4: -48617202
+    Path: event:/Sound engine V2/steady 2
   - Guid:
-      Data1: 1194705540
-      Data2: 1262490219
-      Data3: -1318050156
-      Data4: 588656375
-    Path: event:/steady at 3
+      Data1: 1681739351
+      Data2: 1108628160
+      Data3: 1970800808
+      Data4: -89025942
+    Path: event:/Sound engine V2/steady 3
   - Guid:
-      Data1: 2103314291
-      Data2: 1322892425
-      Data3: -547348804
-      Data4: 1923003786
-    Path: event:/steady at 4
+      Data1: -1511195283
+      Data2: 1245242586
+      Data3: 1299841692
+      Data4: 1951301416
+    Path: event:/Sound engine V2/steady 4
   - Guid:
-      Data1: -725795038
-      Data2: 1132978465
-      Data3: -121106757
-      Data4: -455625497
-    Path: event:/steady at 5
+      Data1: -1654310284
+      Data2: 1300395415
+      Data3: 1508246404
+      Data4: 1912578501
+    Path: event:/Sound engine V2/steady 5
   decelerationEvents:
   - Guid:
-      Data1: 1997746526
-      Data2: 1262663647
-      Data3: 69422486
-      Data4: -1846150691
-    Path: event:/dec 1 to 0
+      Data1: -125710820
+      Data2: 1141409438
+      Data3: -1177348161
+      Data4: 1286859933
+    Path: event:/Sound engine V2/dec 1 to 0
   - Guid:
-      Data1: -964638214
-      Data2: 1283706623
-      Data3: 81490363
-      Data4: -162876759
-    Path: event:/dec 2 to 1
+      Data1: 485719339
+      Data2: 1106523514
+      Data3: 697902497
+      Data4: -965342525
+    Path: event:/Sound engine V2/dec 2 to 1
   - Guid:
-      Data1: 1234275405
-      Data2: 1080998327
-      Data3: -1023728478
-      Data4: 629664218
-    Path: event:/dec 3 to 2
+      Data1: -649039938
+      Data2: 1266110706
+      Data3: -75021147
+      Data4: 1638902445
+    Path: event:/Sound engine V2/dec 3 to 2
   - Guid:
-      Data1: -1507158147
-      Data2: 1264188226
-      Data3: 127973791
-      Data4: 1570663131
-    Path: event:/dec 4 to 3
+      Data1: -105317370
+      Data2: 1183197717
+      Data3: 288059804
+      Data4: 811833417
+    Path: event:/Sound engine V2/dec 4 to 3
   - Guid:
-      Data1: 819289893
-      Data2: 1245874821
-      Data3: 2048322720
-      Data4: -489762873
-    Path: event:/dec 5 to 4
-  upshiftEvents:
-  - Guid:
-      Data1: 1243320700
-      Data2: 1329990320
-      Data3: 2110542212
-      Data4: -438209887
-    Path: event:/upshift 1 to 2
-  - Guid:
-      Data1: -970421597
-      Data2: 1333651690
-      Data3: -1780862066
-      Data4: 714664011
-    Path: event:/up 2 to 3
-  - Guid:
-      Data1: 1627865448
-      Data2: 1214917811
-      Data3: 1248396728
-      Data4: -457151934
-    Path: event:/up 3 to 4
-  - Guid:
-      Data1: 577826979
-      Data2: 1286842781
-      Data3: 1515888267
-      Data4: 1111148686
-    Path: event:/up 4 to 5
-  downshiftEvents:
-  - Guid:
-      Data1: 933055378
-      Data2: 1198531436
-      Data3: 1169126843
-      Data4: -581211001
-    Path: event:/down 1 to 0
-  - Guid:
-      Data1: 1558882948
-      Data2: 1324969973
-      Data3: 409095080
-      Data4: -1394104254
-    Path: event:/down 2 to 1
-  - Guid:
-      Data1: -409836980
-      Data2: 1227088379
-      Data3: 475093657
-      Data4: 17866349
-    Path: event:/down 3 to 2
-  - Guid:
-      Data1: 942435070
-      Data2: 1165144394
-      Data3: -1594841202
-      Data4: -1599228562
-    Path: event:/down 4 to 3
-  - Guid:
-      Data1: -283955464
-      Data2: 1321724743
-      Data3: 1476534146
-      Data4: -1143482092
-    Path: event:/down 5 to 4
+      Data1: 902229700
+      Data2: 1150465432
+      Data3: -930916707
+      Data4: 1299531261
+    Path: event:/Sound engine V2/dec 5 to 4
   steerLeftEvent:
     Guid:
-      Data1: -26928061
-      Data2: 1313305872
-      Data3: -632528971
-      Data4: -300766729
-    Path: event:/left and right
+      Data1: -275224620
+      Data2: 1187712965
+      Data3: -172439650
+      Data4: -1265406169
+    Path: event:/Sound engine V2/steering left and right
   steerRightEvent:
     Guid:
-      Data1: -26928061
-      Data2: 1313305872
-      Data3: -632528971
-      Data4: -300766729
-    Path: event:/left and right
+      Data1: -275224620
+      Data2: 1187712965
+      Data3: -172439650
+      Data4: -1265406169
+    Path: event:/Sound engine V2/steering left and right
+  hornEvent:
+    Guid:
+      Data1: 636157877
+      Data2: 1236637665
+      Data3: 680444070
+      Data4: -1592620013
+    Path: event:/Sound engine V2/beep-beep sound
   crashSoundEvent:
     Guid:
-      Data1: -104571958
-      Data2: 1174770586
-      Data3: 1946004372
-      Data4: -1583032368
-    Path: event:/car crash sound
+      Data1: -1908206805
+      Data2: 1086381883
+      Data3: 829204909
+      Data4: -116478653
+    Path: event:/Sound engine V2/car crash
   crashOnCollision: 1
-  minCrashSpeedKmh: 2
+  minCrashSpeed: 2
   engineBankName: updated sound of the engine
-  transitionDuration: 4
-  tapThreshold: 0.25
-  carRigidbody: {fileID: 0}
+  steadyTolerance: 1
+  zeroSpeedThreshold: 0.5
+  enableDebugLogs: 0
 --- !u!1 &1678573494
 GameObject:
   m_ObjectHideFlags: 0
