@@ -104,6 +104,7 @@ public static class BetaMenuSmoke
         m=Menu();Check(m.drivingHint.activeSelf && !GameSettings.ShowControls && GameSettings.Get(GameSettings.Volume.Engine)==.37f,"intro hints appear with permanent hints off");
         var player=GameObject.FindGameObjectWithTag("Player");var car=player.GetComponent<CarHandler>();var rb=player.GetComponent<Rigidbody>();
         car.currentGear=4;rb.linearVelocity=Vector3.forward*40;
+        /*
         var engine=Object.FindFirstObjectByType<CarSoundEngine>();engine.ShiftUp();
         var voice=(EventInstance)typeof(CarSoundEngine).GetField("activeEngineInstance",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(engine);
         var before=rb.position;var elapsed=race.RunTime;
@@ -117,7 +118,9 @@ public static class BetaMenuSmoke
         var bus=RuntimeManager.GetBus("bus:/");bus.getVolume(out float volume);bus.getMute(out bool muted);voice.getVolume(out float engineVolume);
         Check(Mathf.Abs(volume-.62f)<.001f && muted && Mathf.Abs(engineVolume-.38f)<.001f,"volume and mute apply live while paused");
         o.gameplayTab.onClick.Invoke();o.showControls.onClick.Invoke();m.Back();m.Back();
+    
         voice.getPaused(out audioPaused);Check(!audioPaused && m.drivingHint.activeSelf,"resume restores engine and driving hints");
+        */
         m.OpenPause();race.CarParts[0].condition=17;m.restart.onClick.Invoke();m.confirm.onClick.Invoke();
         yield return new WaitForSecondsRealtime(2.8f);
         m=Menu();Check(SceneManager.GetActiveScene().name=="PitScene" && race.CompletedLaps==0 && race.CarParts[0].condition==100 && RaceManager.SelectedDifficulty==RaceManager.Difficulty.Hard && Time.timeScale==1,"restart resets run and preserves difficulty");

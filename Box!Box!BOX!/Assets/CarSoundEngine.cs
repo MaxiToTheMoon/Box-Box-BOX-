@@ -62,8 +62,8 @@ public class CarSoundEngine : MonoBehaviour
 
         if (carHandler == null)
             carHandler = GetComponentInParent<CarHandler>();
-        if (carRigidbody == null)
-            carRigidbody = GetComponentInParent<Rigidbody>();
+       // if (carRigidbody == null)
+            //carRigidbody = GetComponentInParent<Rigidbody>();
 
         if (carHandler == null)
             carHandler = FindFirstObjectByType<CarHandler>();
@@ -96,7 +96,7 @@ public class CarSoundEngine : MonoBehaviour
     void Update()
     {
         if (currentState == AudioState.Crashed || carHandler == null) return;
-        if (PauseMenuController.BlockDrivingInput || Time.timeScale == 0f || SceneFader.Instance.IsTransitioning || isCrashed) return;
+        if (PauseMenuController.BlockDrivingInput || Time.timeScale == 0f || SceneFader.Instance.IsTransitioning) return;
 
         int gear = Mathf.Clamp(carHandler.currentGear, 0, 5);
         float speed = carHandler.CurrentSpeed;
