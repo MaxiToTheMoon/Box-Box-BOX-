@@ -39,22 +39,12 @@ public class CarGearAudio : MonoBehaviour
 
     void Update()
     {
-        if (Mouse.current == null) return;
+        Keyboard keyboard = Keyboard.current;
+        if (PauseMenuController.BlockDrivingInput || keyboard == null) return;
 
-        bool leftClicked = Mouse.current.leftButton.wasPressedThisFrame;
-        bool rightClicked = Mouse.current.rightButton.wasPressedThisFrame;
-
-        // 1. Capture Left/Right Click mode immediately
-        if (leftClicked)
-        {
-            isAcceleratingMode = true;
-            isDeceleratingMode = false;
-        }
-        else if (rightClicked)
-        {
-            isDeceleratingMode = true;
-            isAcceleratingMode = false;
-        }
+        bool braking = keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed || keyboard.spaceKey.isPressed;
+        isAcceleratingMode = !braking && (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed);
+        isDeceleratingMode = !isAcceleratingMode;
 
         // Read the current gear number from the UI
         string rawText = "";

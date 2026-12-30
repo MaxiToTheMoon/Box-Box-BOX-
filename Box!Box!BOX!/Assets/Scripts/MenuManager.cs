@@ -6,6 +6,17 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject difficultyPanel;
     [SerializeField] private GameObject creditsPanel;
 
+    private PauseMenuController menus;
+
+    private void Start()
+    {
+        menus = FindFirstObjectByType<PauseMenuController>();
+        menus.BindHome(mainButtons);
+    }
+
+    public void OpenOptions() => menus.OpenOptions();
+    public void OpenGuide() => menus.OpenGuide();
+
     public void ShowCredits()
     {
         mainButtons.SetActive(false);

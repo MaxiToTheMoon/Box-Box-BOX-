@@ -14,7 +14,7 @@ public class TrafficHandler : MonoBehaviour
 
     //lanes
     int drivingLane = 0;
-    bool oppositeDirection = false;
+    float targetSpeed = 20f;
 
     //timing
     WaitForSeconds wait = new WaitForSeconds(0.2f);
@@ -33,20 +33,16 @@ public class TrafficHandler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float steerInput = 0.0f;
-
-        float[] lanes = oppositeDirection ? Utils.OppositeDirectionLanes : Utils.PlayerDirectionLanes;
-
-        float desiredPositionX = lanes[drivingLane];
+        float desiredPositionX =
+            Utils.TrafficLanes[drivingLane].xPosition;
 
         float difference = desiredPositionX - transform.position.x;
 
-        steerInput = difference * Mathf.Sign(transform.right.x);
+        float steerInput = difference * Mathf.Sign(transform.right.x);
 
         float accelerationInput = isCarAhead ? -1f : 1f;
 
         carHandler.SetInput(new Vector2(steerInput, accelerationInput));
-
     }
 
     IEnumerator UpdateLessOftenCO()
@@ -73,8 +69,7 @@ public class TrafficHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        //set random speed
-        carHandler.SetTrafficSpeed(Random.Range(10, 20));
+        carHandler.SetTrafficSpeed(targetSpeed);
 
         updateCoroutine = StartCoroutine(UpdateLessOftenCO());
     }
@@ -88,10 +83,11 @@ public class TrafficHandler : MonoBehaviour
         }
     }
 
-    public void ConfigureDirection(int laneIndex, bool opposite)
+    public void ConfigureDirection(int laneIndex, float speed)
     {
         drivingLane = laneIndex;
-        oppositeDirection = opposite;
+        targetSpeed = speed;
+        bool opposite = Utils.TrafficLanes[laneIndex].oppositeDirection;
 
         // Ruota l'auto se deve viaggiare in direzione opposta
         transform.rotation = Quaternion.Euler(

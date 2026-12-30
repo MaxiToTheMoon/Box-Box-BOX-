@@ -4,6 +4,7 @@ using UnityEngine;
 public class ExplodeHandler : MonoBehaviour
 {
     [SerializeField] GameObject model; // root del modello (con le parti come figli)
+    [SerializeField] GameObject replacementBody; // Optional complete visual, including wheels.
 
     Rigidbody[] parts;
     Transform[] originalParents;
@@ -11,15 +12,22 @@ public class ExplodeHandler : MonoBehaviour
     Quaternion[] originalRotations;
 
     Renderer[] intactRenderers;
+    readonly List<Mesh> generatedMeshes = new();
 
     void Awake()
     {
         // Parti rotte: Rigidbody figli del model, escluso il model stesso
-        var partList = new List<Rigidbody>();
+        var partList = replacementBody != null
+            ? PandinoDebris.Build(model.transform, replacementBody, generatedMeshes)
+            : new List<Rigidbody>();
+        bool hasPandinoDebris = partList.Count > 0;
         foreach (Rigidbody rb in model.GetComponentsInChildren<Rigidbody>(true))
         {
-            if (rb.transform != model.transform)
+            if (rb.transform == model.transform) continue;
+            if (!hasPandinoDebris)
                 partList.Add(rb);
+            else if (!partList.Contains(rb))
+                rb.gameObject.SetActive(false);
         }
         parts = partList.ToArray();
 
@@ -42,7 +50,8 @@ public class ExplodeHandler : MonoBehaviour
         foreach (Renderer r in model.GetComponentsInChildren<Renderer>(true))
         {
             Rigidbody owner = r.GetComponentInParent<Rigidbody>(true);
-            if (owner == null || !partSet.Contains(owner))
+            if ((owner == null || !partSet.Contains(owner)) &&
+                (replacementBody == null || !r.transform.IsChildOf(replacementBody.transform)))
                 intactList.Add(r);
         }
         intactRenderers = intactList.ToArray();
@@ -50,6 +59,12 @@ public class ExplodeHandler : MonoBehaviour
         // Stato iniziale: auto intatta, parti nascoste
         HideParts();
         SetIntactVisible(true);
+    }
+
+    void OnDestroy()
+    {
+        foreach (Mesh mesh in generatedMeshes)
+            Destroy(mesh);
     }
 
     public void Explode(Vector3 externalForce, bool apply)
@@ -108,13 +123,15 @@ public class ExplodeHandler : MonoBehaviour
             t.localPosition = originalPositions[i];
             t.localRotation = originalRotations[i];
 
-            rb.gameObject.SetActive(rb.name.ToLower().Contains("wheel"));
+            rb.gameObject.SetActive(replacementBody == null && rb.name.ToLower().Contains("wheel"));
         }
     }
 
     void SetIntactVisible(bool visible)
     {
         foreach (Renderer r in intactRenderers)
-            r.enabled = visible;
+            r.enabled = visible && replacementBody == null;
+        if (replacementBody != null)
+            replacementBody.SetActive(visible);
     }
 }

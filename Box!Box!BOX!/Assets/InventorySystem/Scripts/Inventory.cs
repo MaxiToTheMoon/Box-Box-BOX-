@@ -6,15 +6,19 @@ public class Inventory : MonoBehaviour
 {
     [Header("Inventory Configuration")]
     [SerializeField] private int capacity = 6;
+    [SerializeField, Min(0)] private int easyCapacityOverride;
     [SerializeField] private GameObject slotPrefab;
     [SerializeField] private Transform slotsParent;
 
     [SerializeField] private Item[] initialItems;
+    [SerializeField] private bool filterStockByActiveParts;
     [SerializeField] private InventoryDragController dragController;
 
     private readonly List<InventorySlot> slots = new List<InventorySlot>();
 
-    public int Capacity => capacity;
+    public int Capacity => easyCapacityOverride > 0 && RaceManager.SelectedDifficulty == RaceManager.Difficulty.Easy
+        ? easyCapacityOverride
+        : capacity;
     public IReadOnlyList<InventorySlot> Slots => slots;
 
     private bool itemsLoaded = false;
@@ -40,7 +44,8 @@ public class Inventory : MonoBehaviour
         slots.Clear();
 
         // Create the required number of slots.
-        for (int i = 0; i < capacity; i++)
+        int slotCount = Capacity;
+        for (int i = 0; i < slotCount; i++)
         {
             GameObject slotObject = Instantiate(slotPrefab, slotsParent);
 
@@ -84,6 +89,20 @@ public class Inventory : MonoBehaviour
     {
         if (initialItems == null)
             return;
+
+        RaceManager race = filterStockByActiveParts ? RaceManager.Instance : null;
+        if (race != null)
+        {
+            int shelfIndex = 0;
+            foreach (Item item in initialItems)
+            {
+                if (shelfIndex >= slots.Count)
+                    break;
+                if (item != null && race.HasActivePart(item.itemName))
+                    slots[shelfIndex++].SetItem(item);
+            }
+            return;
+        }
 
         for (int i = 0; i < initialItems.Length && i < slots.Count; i++)
         {

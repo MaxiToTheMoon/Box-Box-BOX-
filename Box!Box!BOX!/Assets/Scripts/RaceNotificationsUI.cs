@@ -27,7 +27,6 @@ public class RaceNotificationsUI : MonoBehaviour
     private float pendingDuration;
     private bool pendingResult;
     private bool pausedByResults;
-    private bool tutorialShown;
     private float previousTimeScale;
 
     public void Initialize(RaceManager raceManager)
@@ -50,20 +49,9 @@ public class RaceNotificationsUI : MonoBehaviour
         race.OnPositionChanged += QueuePositionMessage;
         race.RaceFinished += HandleRaceFinished;
         race.RaceReset += ClearNotifications;
-        SceneManager.sceneLoaded += HandleSceneLoaded;
         fader.TransitionCompleted += ShowPendingNotification;
         retryButton.onClick.AddListener(Retry);
         menuButton.onClick.AddListener(ReturnToMenu);
-    }
-
-    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
-    {
-        if (scene.name != "DrivingScene" || tutorialShown) return;
-
-        tutorialShown = true;
-        pendingMessage = "DRIVING CONTROLS\nA / D - STEER\nLEFT CLICK - SHIFT UP\nHOLD RIGHT CLICK - BRAKE";
-        pendingColor = Color.white;
-        pendingDuration = 5f;
     }
 
     private void QueuePositionMessage(int previous, int current)
@@ -93,7 +81,8 @@ public class RaceNotificationsUI : MonoBehaviour
             pendingMessage += $"\nP{previous} → P{current}";
         }
 
-        pendingMessage += $"\n<size=75%>Component wear: +{race.LastPenaltySeconds:0.##} s</size>";
+        pendingMessage += $"\n<size=75%>{race.DriveTime:0.0} s drive + {race.LastPenaltySeconds:0.##} s wear" +
+            $" / {race.TargetTime:0.0} s target</size>";
         // CompleteSupplyRun runs before the shop loads: wait for the fade-in.
     }
 
@@ -199,7 +188,6 @@ public class RaceNotificationsUI : MonoBehaviour
     private void ClearNotifications()
     {
         StopAllCoroutines();
-        tutorialShown = false;
         pendingMessage = null;
         pendingResult = false;
         SetTrophyVisible(false);
@@ -256,7 +244,6 @@ public class RaceNotificationsUI : MonoBehaviour
 
         if (fader != null)
             fader.TransitionCompleted -= ShowPendingNotification;
-        SceneManager.sceneLoaded -= HandleSceneLoaded;
         if (retryButton != null)
             retryButton.onClick.RemoveListener(Retry);
         if (menuButton != null)

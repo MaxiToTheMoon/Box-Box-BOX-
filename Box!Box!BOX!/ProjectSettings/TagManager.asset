@@ -6,6 +6,7 @@ TagManager:
   tags:
   - TrafficCar
   - CarPart
+  - RoadBarrier
   layers:
   - Default
   - TransparentFX

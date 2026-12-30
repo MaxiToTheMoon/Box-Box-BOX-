@@ -62,6 +62,8 @@ public class CarSoundEngine : MonoBehaviour
 
         if (carHandler == null)
             carHandler = GetComponentInParent<CarHandler>();
+        if (carRigidbody == null)
+            carRigidbody = GetComponentInParent<Rigidbody>();
 
         if (carHandler == null)
             carHandler = FindFirstObjectByType<CarHandler>();
@@ -83,13 +85,7 @@ public class CarSoundEngine : MonoBehaviour
         while (RuntimeManager.AnySampleDataLoading())
             yield return null;
 
-        Bus masterBus = RuntimeManager.GetBus("bus:/");
-        if (masterBus.isValid())
-        {
-            masterBus.setPaused(false);
-            masterBus.setMute(false);
-            masterBus.setVolume(1.0f);
-        }
+        GameAudioSettings.Apply();
     }
 
     void OnDestroy()
@@ -100,6 +96,7 @@ public class CarSoundEngine : MonoBehaviour
     void Update()
     {
         if (currentState == AudioState.Crashed || carHandler == null) return;
+        if (PauseMenuController.BlockDrivingInput || Time.timeScale == 0f || SceneFader.Instance.IsTransitioning || isCrashed) return;
 
         int gear = Mathf.Clamp(carHandler.currentGear, 0, 5);
         float speed = carHandler.CurrentSpeed;
@@ -281,7 +278,10 @@ public class CarSoundEngine : MonoBehaviour
         if (steerRef.IsNull) return;
 
         activeSteerInstance = RuntimeManager.CreateInstance(steerRef);
-        RuntimeManager.AttachInstanceToGameObject(activeSteerInstance, gameObject);
+        if (gameObject != null)
+            RuntimeManager.AttachInstanceToGameObject(activeSteerInstance, gameObject);
+
+        GameAudioSettings.Track(activeSteerInstance, GameSettings.Volume.Effects);
         activeSteerInstance.start();
     }
 
@@ -337,7 +337,13 @@ public class CarSoundEngine : MonoBehaviour
         StopAllOwnInstances(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
         if (!crashSoundEvent.IsNull)
-            RuntimeManager.PlayOneShot(crashSoundEvent, transform.position);
+        {
+            var crash = RuntimeManager.CreateInstance(crashSoundEvent);
+            crash.set3DAttributes(RuntimeUtils.To3DAttributes(transform.position));
+            GameAudioSettings.Track(crash, GameSettings.Volume.Effects);
+            crash.start();
+            crash.release();
+        }
     }
 
     public void ResetAfterRespawn()

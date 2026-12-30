@@ -7,7 +7,7 @@ public class InventoryController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.I))
+        if (!PauseMenuController.IsPaused && Input.GetKeyDown(KeyCode.I))
         {
             if (inventory != null)
             {

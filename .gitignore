@@ -84,7 +84,14 @@ sysinfo.txt
 mono_crash.*
 tmpinst-dir.stamp
 
+# Local VS Code settings
+/.vscode/
+
 # Builds
+/Box!Box!BOX!/WebBuild/
+/Box!Box!BOX!/WebBuild.zip
+/Box!Box!BOX!/WindowsBuild/
+/Box!Box!BOX!/WindowsBuild.zip
 /Box!Box!BOX!/*_BackUpThisFolder_ButDontShipItWithYourGame/
 /Box!Box!BOX!/*_BurstDebugInformation_DoNotShip/
 *.apk
@@ -150,6 +157,10 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /Box!Box!BOX!/[Aa]ssets/[Ss]ceneDependencyCache*
+
+# FMOD generated editor cache
+/Box!Box!BOX!/Assets/Plugins/FMOD/Cache/
+/Box!Box!BOX!/Assets/Plugins/FMOD/Cache.meta
 
 # TextMesh Pro - esempi e tutorial
 /Box!Box!BOX!/Assets/TextMesh Pro/Examples & Extras/

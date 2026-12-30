@@ -3,7 +3,6 @@ using System.Runtime.CompilerServices;
 using TMPro;
 using Unity.IO.LowLevel.Unsafe;
 using Unity.Mathematics;
-using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.XR;
 using System.Collections;
@@ -29,6 +28,7 @@ public class CarHandler : MonoBehaviour
 		public int currentGear = 0;
 		public int maxGear = 5;
 		[SerializeField] float[] maxSpeedPerGear = new float[] { 10f, 20f, 30f, 40f, 50f };
+		[SerializeField] float[] accelerationPerGear = Array.Empty<float>();
 		[SerializeField] float idleStartBoost = 10f;
 
 	//Input
@@ -42,9 +42,12 @@ public class CarHandler : MonoBehaviour
 
 
   //Respawn
-  [SerializeField] float respawnDelay = 5f;
+  [SerializeField] float respawnDelay = 1.5f;
 
-	bool isPlayer = true;
+    [SerializeField] float respawnProtectionTime = 1.5f;
+    bool isRespawnProtected = false;
+
+    bool isPlayer = true;
 	bool isTrafficCar = false;
 
   void Start()
@@ -83,10 +86,10 @@ public class CarHandler : MonoBehaviour
 		// Frenata
     if (input.y < -0.01f)
       Break();
-    else if (currentGear > 0)
+    else if (currentGear > 0 && (input.y > 0f || isTrafficCar))
       Accelerate();
     else
-      rb.linearDamping = 0.5f;
+      rb.linearDamping = currentGear > 0 ? 0.15f : 0.5f;
 
 		Steer();
 
@@ -106,7 +109,8 @@ public class CarHandler : MonoBehaviour
 	private void Accelerate()
 	{
 		rb.linearDamping = 0f;
-		float currentMaxVelocity = maxSpeedPerGear[Mathf.Clamp(currentGear - 1, 0, maxSpeedPerGear.Length - 1)];
+		int gearIndex = Mathf.Clamp(currentGear - 1, 0, maxSpeedPerGear.Length - 1);
+		float currentMaxVelocity = maxSpeedPerGear[gearIndex];
 
 		float forwardSpeed = Vector3.Dot(
 				rb.linearVelocity,
@@ -116,7 +120,9 @@ public class CarHandler : MonoBehaviour
 		if (forwardSpeed >= currentMaxVelocity)
 				return;
 
-		float currentAcceleration = accelerationMultiplier;
+		float currentAcceleration = !isTrafficCar && gearIndex < accelerationPerGear.Length
+			? accelerationPerGear[gearIndex]
+			: accelerationMultiplier;
 
 		if (currentGear == 1 && forwardSpeed < 2f)
     	currentAcceleration += idleStartBoost;
@@ -144,7 +150,8 @@ public class CarHandler : MonoBehaviour
 			float speedBaseSteerLimit = CurrentSpeed / 5f;
 			speedBaseSteerLimit = Mathf.Clamp01(speedBaseSteerLimit);
 
-			rb.AddForce(steerMultiplier * speedBaseSteerLimit * input.x * rb.transform.right, ForceMode.Acceleration);
+			float steeringAcceleration = isPlayer ? steerMultiplier * 1.25f : steerMultiplier;
+			rb.AddForce(steeringAcceleration * speedBaseSteerLimit * input.x * rb.transform.right, ForceMode.Acceleration);
 
 			float normalizedX = rb.linearVelocity.x / maxSteerVelocity;
 			normalizedX = Mathf.Clamp(normalizedX, -1.0f, 1.0f);
@@ -153,8 +160,9 @@ public class CarHandler : MonoBehaviour
 		}
 		else
 		{
-			//auto center car
-			rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, new Vector3(0, 0, rb.linearVelocity.z), Time.fixedDeltaTime * 3);
+			// Reduce lateral drift after releasing steering without changing forward speed.
+			float lateralDamping = isPlayer ? 5f : 3f;
+			rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, new Vector3(0, 0, rb.linearVelocity.z), Time.fixedDeltaTime * lateralDamping);
 		}
 	}
 
@@ -176,11 +184,15 @@ public class CarHandler : MonoBehaviour
     rb.angularVelocity = Vector3.zero;
 	}
 
+	public bool CanShiftUp =>
+		currentGear < maxGear &&
+		(currentGear <= 0 || CurrentSpeed >= maxSpeedPerGear[currentGear - 1]);
+
 	public void ShiftUp()
-  {
-    if (currentGear < maxGear)
-      currentGear++;
-  }
+	{
+		if (CanShiftUp)
+			currentGear++;
+	}
 
 	private void AutoDownshift()
   {
@@ -203,6 +215,9 @@ public class CarHandler : MonoBehaviour
 	float EXPLOSION_SPEED_THRESHOLD = 15f;
     private void OnCollisionEnter(Collision collision)
     {
+			// Ignora le collisioni con i bordi della strada
+			if (collision.collider.CompareTag("RoadBarrier"))
+				return;
 
 			if(!isPlayer){
 				if(collision.transform.root.CompareTag("Untagged"))
@@ -211,8 +226,19 @@ public class CarHandler : MonoBehaviour
 					return;
 			}
 
-		if (isExploded)
-			return;
+        StartExplosion(forceFullExplosion: false);
+    }
+
+    public void TrySelfDestruct()
+    {
+        if (isPlayer)
+            StartExplosion(forceFullExplosion: true);
+    }
+
+    private void StartExplosion(bool forceFullExplosion)
+    {
+        if (isExploded || isRespawnProtected || explodeHandler == null)
+            return;
 
         Vector3 spawnPosition = new Vector3(
 			carStartPositionX,
@@ -221,8 +247,7 @@ public class CarHandler : MonoBehaviour
 		);
 		
         Vector3 velocity = rb.linearVelocity;
-        float impactSpeed = rb.linearVelocity.magnitude;
-        explodeHandler.Explode(velocity, impactSpeed >= EXPLOSION_SPEED_THRESHOLD);
+        explodeHandler.Explode(velocity, forceFullExplosion || velocity.magnitude >= EXPLOSION_SPEED_THRESHOLD);
         isExploded = true;
 
         StartCoroutine(RespawnCar(spawnPosition));
@@ -231,7 +256,14 @@ public class CarHandler : MonoBehaviour
 
     private IEnumerator RespawnCar(Vector3 spawnPosition)
     {
-        yield return new WaitForSecondsRealtime(respawnDelay);
+        yield return new WaitForSeconds(respawnDelay);
+
+        if (isPlayer)
+        {
+            var nextPhysicsStep = new WaitForFixedUpdate();
+            while (HasTrafficAtRespawn(spawnPosition))
+                yield return nextPhysicsStep;
+        }
 
         explodeHandler.ResetParts(spawnPosition);
 
@@ -246,5 +278,24 @@ public class CarHandler : MonoBehaviour
 
         var soundEngine = GetComponentInChildren<CarSoundEngine>() ?? FindFirstObjectByType<CarSoundEngine>();
         soundEngine?.ResetAfterRespawn(); //to reload the sound after a crash
+        isRespawnProtected = true;
+
+        yield return new WaitForSeconds(respawnProtectionTime);
+
+        isRespawnProtected = false;
+    }
+
+    private bool HasTrafficAtRespawn(Vector3 spawnPosition)
+    {
+        // Include a little longitudinal clearance for traffic approaching the spawn.
+        Vector3 halfExtents = new(0.35f, 0.6f, 1.2f);
+        foreach (Collider obstacle in Physics.OverlapBox(spawnPosition, halfExtents,
+            Quaternion.identity, Physics.AllLayers, QueryTriggerInteraction.Ignore))
+        {
+            if (obstacle.transform.root.CompareTag("TrafficCar"))
+                return true;
+        }
+
+        return false;
     }
 }

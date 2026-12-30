@@ -3,21 +3,38 @@ using UnityEngine;
 
 public class InventoryTransfer : MonoBehaviour
 {
-    public static InventoryTransfer Instance;
+    private static InventoryTransfer instance;
+
+    public static InventoryTransfer Instance
+    {
+        get
+        {
+            if (instance == null)
+                new GameObject(nameof(InventoryTransfer)).AddComponent<InventoryTransfer>();
+
+            return instance;
+        }
+    }
 
     private Item[] savedPlayerItems;
     private Item[] savedPitItems;
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (instance != null && instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
+        instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        if (instance == this)
+            instance = null;
     }
 
     // PLAYER INVENTORY
