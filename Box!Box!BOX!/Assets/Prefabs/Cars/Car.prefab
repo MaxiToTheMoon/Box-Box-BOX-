@@ -99,7 +99,7 @@ MonoBehaviour:
   - 2.7
   - 2.2
   idleStartBoost: 10
-  respawnDelay: 5
+  respawnDelay: 2
 --- !u!114 &5747063712318651361
 MonoBehaviour:
   m_ObjectHideFlags: 0

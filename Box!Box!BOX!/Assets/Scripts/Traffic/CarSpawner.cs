@@ -24,10 +24,7 @@ public class CarSpawner : MonoBehaviour
 
     float nextEncounterPlayerZ;
     float timeLastCarSpawned = -Mathf.Infinity;
-    float pairedSpawnTime = float.PositiveInfinity;
-    int pairedLane;
-    Vector3 pairedPosition;
-    float pairedSpeed;
+    const float PairChance = 0.25f;
 
     WaitForSeconds wait = new WaitForSeconds(0.25f);
 
@@ -75,7 +72,6 @@ public class CarSpawner : MonoBehaviour
         while (true)
         {
             CleanupCarsBeyondView();
-            SpawnPairedCar();
             SpawnNewCars();
 
             yield return wait;
@@ -85,9 +81,6 @@ public class CarSpawner : MonoBehaviour
     void SpawnNewCars()
     {
         float playerZ = playerCarTransform.position.z;
-        if (Time.time < pairedSpawnTime && !float.IsPositiveInfinity(pairedSpawnTime))
-            return;
-
         if (Time.time - timeLastCarSpawned < spawnInterval || playerZ < nextEncounterPlayerZ)
             return;
 
@@ -95,33 +88,47 @@ public class CarSpawner : MonoBehaviour
         if (firstCar == null)
             return;
 
-        var (clearChance, pairChance, extraLead, oncomingChance) = RaceManager.SelectedDifficulty switch
+        var (clearChance, extraLead, oncomingChance) = RaceManager.SelectedDifficulty switch
         {
-            RaceManager.Difficulty.Easy => (0.55f, 0.10f, 50f, 0f),
-            RaceManager.Difficulty.Hard => (0.32f, 0.40f, 20f, 0.65f),
-            _ => (0.45f, 0.25f, 35f, 0.35f)
+            RaceManager.Difficulty.Easy => (0.55f, 50f, 0f),
+            RaceManager.Difficulty.Hard => (0.32f, 20f, 0.65f),
+            _ => (0.45f, 35f, 0.35f)
         };
         float roll = Random.value;
-        bool clearSameDirection = roll < clearChance;
-        bool pair = roll >= 1f - pairChance;
+        bool pair = roll >= 1f - PairChance;
+        bool opposingPair = pair && Random.value < 0.5f;
+        bool isOncoming = roll < clearChance || opposingPair;
         float laneMidpoint = (Utils.TrafficLanes[0].xPosition + Utils.TrafficLanes[1].xPosition) * 0.5f;
         int playerLane = playerCarTransform.position.x < laneMidpoint ? 0 : 1;
-        int lane = clearSameDirection ? Random.Range(2, 4) : pair ? Random.Range(0, 2) : playerLane;
+        int firstLaneInDirection = isOncoming ? 2 : 0;
+        int lane = isOncoming || pair ? firstLaneInDirection + Random.Range(0, 2) : playerLane;
         float spawnZ = playerZ + Mathf.Clamp(initialSpawnDistance + extraLead, minSpawnAhead, maxSpawnAhead);
         Vector3 firstPosition = SpawnPosition(lane, spawnZ);
         if (!IsSpawnClear(firstPosition))
             return;
 
-        float speed = clearSameDirection ? Random.Range(26f, 34f) : Random.Range(15f, 20f);
+        float speed = isOncoming ? Random.Range(26f, 34f) : Random.Range(15f, 20f);
+        GameObject secondCar = null;
+        Vector3 secondPosition = default;
+        int secondLane = firstLaneInDirection + 1 - (lane - firstLaneInDirection);
+        if (pair)
+        {
+            // Check both lanes before activating either car; a blocked pair must not spawn half an encounter.
+            secondCar = FindAvailableCar(firstCar);
+            float stagger = Random.Range(3f, 7f);
+            float secondZ = Mathf.Clamp(spawnZ + (opposingPair ? stagger : -stagger),
+                playerZ + minSpawnAhead, playerZ + maxSpawnAhead);
+            secondPosition = SpawnPosition(secondLane, secondZ);
+            if (secondCar == null || !IsSpawnClear(secondPosition))
+                return;
+        }
+
         ActivateCar(firstCar, lane, firstPosition, speed);
         if (pair)
         {
-            pairedLane = 1 - lane;
-            pairedPosition = SpawnPosition(pairedLane, spawnZ - Random.Range(3f, 7f));
-            pairedSpeed = speed + Random.Range(-1f, 1f);
-            pairedSpawnTime = Time.time + Random.Range(0.25f, 0.65f);
+            ActivateCar(secondCar, secondLane, secondPosition, speed + Random.Range(-1f, 1f));
 
-            if (Random.value < oncomingChance)
+            if (!opposingPair && Random.value < oncomingChance)
             {
                 const int innerOpposingLane = 2;
                 Vector3 oncomingPosition = SpawnPosition(innerOpposingLane, spawnZ - Random.Range(12f, 20f));
@@ -135,25 +142,11 @@ public class CarSpawner : MonoBehaviour
         nextEncounterPlayerZ = playerZ + Random.Range(minSpawnGap, maxSpawnGap);
     }
 
-    void SpawnPairedCar()
-    {
-        if (Time.time < pairedSpawnTime)
-            return;
-
-        pairedSpawnTime = float.PositiveInfinity;
-        if (pairedPosition.z < playerCarTransform.position.z + minSpawnAhead || !IsSpawnClear(pairedPosition))
-            return;
-
-        GameObject car = FindAvailableCar();
-        if (car != null)
-            ActivateCar(car, pairedLane, pairedPosition, pairedSpeed);
-    }
-
-    GameObject FindAvailableCar()
+    GameObject FindAvailableCar(GameObject excluded = null)
     {
         foreach (GameObject car in carPool)
         {
-            if (!car.activeInHierarchy)
+            if (car != excluded && !car.activeInHierarchy)
                 return car;
         }
         return null;
