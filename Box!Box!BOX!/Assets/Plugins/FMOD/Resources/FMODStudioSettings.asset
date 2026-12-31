@@ -562,6 +562,7 @@ MonoBehaviour:
   MasterBanks:
   - Master
   Banks:
+  - UIsound
   - updated sound of the engine
   BanksToLoad: []
   LiveUpdatePort: 9264

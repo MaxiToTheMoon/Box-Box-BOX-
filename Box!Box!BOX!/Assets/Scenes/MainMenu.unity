@@ -1202,6 +1202,7 @@ GameObject:
   - component: {fileID: 823958669}
   - component: {fileID: 823958668}
   - component: {fileID: 823958667}
+  - component: {fileID: 823958670}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -1285,6 +1286,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 823958670}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &823958668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1323,6 +1336,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 823958665}
   m_CullTransparentMesh: 1
+--- !u!114 &823958670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 823958665}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -2139098901
+      Data2: 1229860242
+      Data3: 1846204856
+      Data4: -1840301669
+    Path: event:/UI sounds/click sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &839479725
 GameObject:
   m_ObjectHideFlags: 0
@@ -2302,7 +2346,8 @@ MonoBehaviour:
     2D illustrations & 3D assets
 
 
-    FMOD by Firelight Technologies Pty Ltd.'
+    FMOD by Firelight Technologies
+    Pty Ltd.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2c3986277d7510944bb19af685937414, type: 2}
   m_sharedMaterial: {fileID: -6913689506530228282, guid: 2c3986277d7510944bb19af685937414, type: 2}
@@ -2394,6 +2439,7 @@ GameObject:
   - component: {fileID: 1104440054}
   - component: {fileID: 1104440053}
   - component: {fileID: 1104440052}
+  - component: {fileID: 1104440056}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -2486,6 +2532,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1104440056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104440051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -2139098901
+      Data2: 1229860242
+      Data3: 1846204856
+      Data4: -1840301669
+    Path: event:/UI sounds/click sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1230417766
 GameObject:
   m_ObjectHideFlags: 0
@@ -2498,6 +2575,7 @@ GameObject:
   - component: {fileID: 1230417770}
   - component: {fileID: 1230417769}
   - component: {fileID: 1230417768}
+  - component: {fileID: 1230417771}
   m_Layer: 5
   m_Name: CreditsButton
   m_TagString: Untagged
@@ -2581,6 +2659,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1230417771}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1230417769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2619,6 +2709,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1230417766}
   m_CullTransparentMesh: 1
+--- !u!114 &1230417771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230417766}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -2139098901
+      Data2: 1229860242
+      Data3: 1846204856
+      Data4: -1840301669
+    Path: event:/UI sounds/click sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1231267761
 GameObject:
   m_ObjectHideFlags: 0
@@ -3455,6 +3576,7 @@ GameObject:
   - component: {fileID: 1601345876}
   - component: {fileID: 1601345875}
   - component: {fileID: 1601345874}
+  - component: {fileID: 1601345877}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -3526,6 +3648,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1601345877}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1700711897}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
         m_MethodName: PlayGame
@@ -3576,6 +3710,68 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1601345872}
   m_CullTransparentMesh: 1
+--- !u!114 &1601345877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1601345872}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -2139098901
+      Data2: 1229860242
+      Data3: 1846204856
+      Data4: -1840301669
+    Path: event:/UI sounds/click sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!114 &1632181945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800000054}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -2139098901
+      Data2: 1229860242
+      Data3: 1846204856
+      Data4: -1840301669
+    Path: event:/UI sounds/click sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
 --- !u!1 &1700711896
 GameObject:
   m_ObjectHideFlags: 0
@@ -3586,6 +3782,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1700711898}
   - component: {fileID: 1700711897}
+  - component: {fileID: 1700711899}
   m_Layer: 0
   m_Name: MenuManager
   m_TagString: Untagged
@@ -3623,6 +3820,32 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1700711899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700711896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c0b9310c3be19a41bf1b8668aa0440e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  clickEvent:
+    Guid:
+      Data1: -2139098901
+      Data2: 1229860242
+      Data3: 1846204856
+      Data4: -1840301669
+    Path: event:/UI sounds/click sound
+  hoverEvent:
+    Guid:
+      Data1: 634947470
+      Data2: 1174607355
+      Data3: 1765656981
+      Data4: 1138594987
+    Path: event:/UI sounds/hover sound
 --- !u!1 &1762354754
 GameObject:
   m_ObjectHideFlags: 0
@@ -5143,125 +5366,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1800000043}
   m_CullTransparentMesh: 1
---- !u!1001 &2050804089
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 606564426}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 28
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -15
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.17364825
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.9848078
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 160
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -5017971254852617305, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8870109
-      objectReference: {fileID: 0}
-    - target: {fileID: -5017971254852617305, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -5017971254852617305, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.46174863
-      objectReference: {fileID: 0}
-    - target: {fileID: -1924330416772942832, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: affd3fcf09433f042b27b2303f21c1ed, type: 2}
-    - target: {fileID: 919132149155446097, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_Name
-      value: Worker - Yellow Hard Hat
-      objectReference: {fileID: 0}
-    - target: {fileID: 6435320000920075851, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: affd3fcf09433f042b27b2303f21c1ed, type: 2}
-    - target: {fileID: 8891244130364874969, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.8870109
-      objectReference: {fileID: 0}
-    - target: {fileID: 8891244130364874969, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8891244130364874969, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.46174863
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
---- !u!4 &2050804090 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
-  m_PrefabInstance: {fileID: 2050804089}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &6953121441891201
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 186bce1dd1a441a42b5c3e857d792026, type: 3}
 --- !u!1 &1800000050
 GameObject:
   m_ObjectHideFlags: 0
@@ -5349,6 +5453,7 @@ GameObject:
   - component: {fileID: 1800000056}
   - component: {fileID: 1800000057}
   - component: {fileID: 1800000058}
+  - component: {fileID: 1632181945}
   m_Layer: 5
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -5461,6 +5566,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1700711897}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
         m_MethodName: OpenOptions
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1632181945}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5619,6 +5736,7 @@ GameObject:
   - component: {fileID: 1800000065}
   - component: {fileID: 1800000066}
   - component: {fileID: 1800000067}
+  - component: {fileID: 1800000072}
   m_Layer: 5
   m_Name: HowToPlayButton
   m_TagString: Untagged
@@ -5731,6 +5849,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1700711897}
         m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
         m_MethodName: OpenGuide
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1800000072}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5877,6 +6007,156 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1800000072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800000063}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: -2139098901
+      Data2: 1229860242
+      Data3: 1846204856
+      Data4: -1840301669
+    Path: event:/UI sounds/click sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!1001 &2050804089
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 606564426}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.17364825
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9848078
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 160
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5017971254852617305, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8870109
+      objectReference: {fileID: 0}
+    - target: {fileID: -5017971254852617305, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5017971254852617305, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.46174863
+      objectReference: {fileID: 0}
+    - target: {fileID: -1924330416772942832, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: affd3fcf09433f042b27b2303f21c1ed, type: 2}
+    - target: {fileID: 919132149155446097, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_Name
+      value: Worker - Yellow Hard Hat
+      objectReference: {fileID: 0}
+    - target: {fileID: 6435320000920075851, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: affd3fcf09433f042b27b2303f21c1ed, type: 2}
+    - target: {fileID: 8891244130364874969, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.8870109
+      objectReference: {fileID: 0}
+    - target: {fileID: 8891244130364874969, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8891244130364874969, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.46174863
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+--- !u!4 &2050804090 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f8cefe96decdd5749a9d854be38ff65f, type: 3}
+  m_PrefabInstance: {fileID: 2050804089}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6953121441891201
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 186bce1dd1a441a42b5c3e857d792026, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

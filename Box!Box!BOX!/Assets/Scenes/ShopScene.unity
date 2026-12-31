@@ -619,6 +619,7 @@ MonoBehaviour:
   slotPrefab: {fileID: 4946372249826358444, guid: f0af187e0a54dbb458cb150d93706d21, type: 3}
   slotsParent: {fileID: 167836010}
   initialItems: []
+  filterStockByActiveParts: 0
   dragController: {fileID: 1063382975}
 --- !u!1 &378223192
 GameObject:
@@ -891,9 +892,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   capacity: 12
+  easyCapacityOverride: 0
   slotPrefab: {fileID: 2569186215359352584, guid: 315f92311513f594aadc778f7bb0f242, type: 3}
   slotsParent: {fileID: 385985521}
-  filterStockByActiveParts: 1
   initialItems:
   - {fileID: 11400000, guid: b0c61bc1c31a7ef43aa5df8547f2b629, type: 2}
   - {fileID: 11400000, guid: 5fc7f6039505ad841b01d7c46618ea5c, type: 2}
@@ -907,6 +908,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f071112eec09cdb409699c5c931d9662, type: 2}
   - {fileID: 11400000, guid: a83f173d54017194598f4d3735e42a64, type: 2}
   - {fileID: 11400000, guid: caeb4e1de10e23044ab018f15eda52d6, type: 2}
+  filterStockByActiveParts: 1
   dragController: {fileID: 1063382975}
 --- !u!1 &538897450
 GameObject:
@@ -1707,7 +1709,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2153,6 +2155,8 @@ GameObject:
   - component: {fileID: 1541352290}
   - component: {fileID: 1541352289}
   - component: {fileID: 1541352288}
+  - component: {fileID: 1541352292}
+  - component: {fileID: 1541352293}
   m_Layer: 5
   m_Name: Box Button
   m_TagString: Untagged
@@ -2242,6 +2246,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1541352292}
+        m_TargetAssemblyTypeName: FMODUnity.StudioEventEmitter, FMODUnity
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1541352288}
         m_TargetAssemblyTypeName: SceneNavigation, Assembly-CSharp
         m_MethodName: GoToPits
@@ -2292,6 +2308,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1541352286}
   m_CullTransparentMesh: 1
+--- !u!114 &1541352292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1541352286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a6610d2e704f1648819acc8d7460285, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CollisionTag: 
+  EventReference:
+    Guid:
+      Data1: 1915262681
+      Data2: 1103908680
+      Data3: -1907845486
+      Data4: 1821343273
+    Path: event:/UI sounds/box sound
+  Event: 
+  EventPlayTrigger: 0
+  EventStopTrigger: 0
+  AllowFadeout: 1
+  TriggerOnce: 0
+  Preload: 0
+  NonRigidbodyVelocity: 0
+  Params: []
+  OverrideAttenuation: 0
+  OverrideMinDistance: 1
+  OverrideMaxDistance: 20
+--- !u!114 &1541352293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1541352286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f21ddab3ee5dd0545a5a84d89cf7a83a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hoverEvent:
+    Guid:
+      Data1: 634947470
+      Data2: 1174607355
+      Data3: 1765656981
+      Data4: 1138594987
+    Path: event:/UI sounds/hover sound
 --- !u!1001 &1551960024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2597,7 +2663,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291608760
   m_fontColor: {r: 0.72156864, g: 0.7529412, b: 0.8, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -2610,7 +2676,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -2747,7 +2813,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -3027,7 +3093,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4291608760
   m_fontColor: {r: 0.72156864, g: 0.7529412, b: 0.8, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3040,7 +3106,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

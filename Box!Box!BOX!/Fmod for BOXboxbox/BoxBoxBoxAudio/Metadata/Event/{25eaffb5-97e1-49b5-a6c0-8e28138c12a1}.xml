@@ -90,7 +90,7 @@
 	</object>
 	<object class="MultiSound" id="{c6f8f006-25e5-42e4-85ee-b60f5d2df70d}">
 		<relationship name="sounds">
-			<destination>{713b6166-801e-4777-a512-b5d966860d57}</destination>
+			<destination>{38a6a173-cc5b-4c6d-8072-396bf3ca444f}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{83c09f4c-a61b-4721-8cf5-34c83bee12bb}">
@@ -107,9 +107,9 @@
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{2cb977a0-8901-4623-8a9e-9f82407baeee}" />
-	<object class="SingleSound" id="{713b6166-801e-4777-a512-b5d966860d57}">
+	<object class="SingleSound" id="{38a6a173-cc5b-4c6d-8072-396bf3ca444f}">
 		<relationship name="audioFile">
-			<destination>{a406cf5e-f61e-4cb4-9ae1-082431ea93d2}</destination>
+			<destination>{76fa50ae-eb3a-4537-bc92-d16169e21ee3}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{fc1894a6-c8b4-40d9-be06-a77687953e1f}" />
